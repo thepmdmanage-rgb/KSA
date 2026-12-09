@@ -818,7 +818,7 @@ p, li, dd, dt, td, th, blockquote, .ss, .ni-title, .nr-title, .plt, .notice-box,
 }
 </script>
 
-<!-- ██ 연말연시 시즌 스킨 v2 — 12/10~2/21만 켜짐(1월부터 배지 문구는 새해 인사), ?season=1 미리보기, ?season=0 끔. 이 블록만 지우면 원래대로 ██ -->
+<!-- ██ 연말연시 시즌 스킨 v2 — 12/9~2/21만 켜짐(1월부터 배지 문구는 새해 인사), ?season=1 미리보기, ?season=0 끔. 이 블록만 지우면 원래대로 ██ -->
 <style id="ksa-season-css">
 html.ksa-season header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;pointer-events:none;
   background:radial-gradient(circle at 10px 3px,#f6d77a 0 2.3px,transparent 3px) 0 0/40px 7px,radial-gradient(circle at 30px 3px,#e9a3a3 0 2.3px,transparent 3px) 0 0/40px 7px;
@@ -885,7 +885,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
 <script>
 (function(){
   var q=location.search,n=new Date(),m=n.getMonth()+1,d=n.getDate();
-  var on=(m===12&&d>=10)||m===1||(m===2&&d<=21);
+  var on=(m===12&&d>=9)||m===1||(m===2&&d<=21);
   if(/[?&]season=1/.test(q))on=true; if(/[?&]season=0/.test(q))on=false;
   if(!on)return;
   document.documentElement.classList.add('ksa-season');
@@ -1216,10 +1216,10 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
   <div class="w nw-grid">
     <div class="reveal">
       <div class="bh"><div class="bt">뉴스·활동</div><button onclick="go('pg-news-press')" class="bm">전체 보기 →</button></div>
+      <button onclick="window.open('policy-brief-2026-11.html','_blank','noopener')" class="ni-item"><div class="nth"><svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="60" fill="#1a2e4a"/><circle cx="28" cy="27" r="9" fill="rgba(230,197,100,.55)"/><rect x="18" y="39" width="20" height="8" rx="4" fill="rgba(230,197,100,.35)"/><rect x="44" y="20" width="24" height="4" rx="2" fill="rgba(255,255,255,.24)"/><rect x="44" y="29" width="18" height="4" rx="2" fill="rgba(255,255,255,.12)"/><rect x="44" y="38" width="21" height="4" rx="2" fill="rgba(255,255,255,.12)"/></svg></div><div><div class="ni-title">월간 정책브리핑 11월호 발행 — 고립 예방 법안을 올린 국회, 겨울 위기가구를 먼저 찾는 정부</div><div class="ni-meta">2026.12.04 · 정책브리핑</div></div></button>
+      <button onclick="window.open('newsletter-24.html','_blank','noopener')" class="ni-item"><div class="nth"><svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="60" fill="#1a2e4a"/><rect x="10" y="18" width="60" height="7" rx="2" fill="rgba(255,255,255,.18)"/><rect x="10" y="31" width="42" height="4" rx="2" fill="rgba(255,255,255,.1)"/></svg></div><div><div class="ni-title">KSA WEEKLY 제24호 — 12/11 정책포럼 안내 · 서울 25개 자치구 1인가구센터 방문 완료</div><div class="ni-meta">2026.11.30 · 뉴스레터</div></div></button>
+      <button onclick="go('pg-news-press')" class="ni-item"><div class="nth"><svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="60" fill="#1a2e4a"/><rect x="14" y="16" width="52" height="28" rx="3" fill="#243d5c"/><rect x="20" y="23" width="40" height="4" rx="2" fill="rgba(255,255,255,.24)"/><rect x="20" y="32" width="26" height="4" rx="2" fill="rgba(255,255,255,.12)"/></svg></div><div><div class="ni-title">1인가구협회, 고령·돌봄·위기가구 발굴 법령 5건 국회·정부에 의견 제출</div><div class="ni-meta">2026.11.18 · 협회 의견</div></div></button>
       <button onclick="window.open('https://insidein.kr/View.aspx?No=4248666','_blank','noopener')" class="ni-item"><div class="nth"><svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="60" fill="#1a2e4a"/><circle cx="28" cy="27" r="9" fill="rgba(230,197,100,.55)"/><rect x="18" y="39" width="20" height="8" rx="4" fill="rgba(230,197,100,.35)"/><rect x="44" y="20" width="24" height="4" rx="2" fill="rgba(255,255,255,.24)"/><rect x="44" y="29" width="18" height="4" rx="2" fill="rgba(255,255,255,.12)"/><rect x="44" y="38" width="21" height="4" rx="2" fill="rgba(255,255,255,.12)"/></svg></div><div><div class="ni-title">[인터뷰] "국민 36%가 혼자 사는데 제도는 여전히 4인용" — 김남순 1인가구협회 상임이사</div><div class="ni-meta">2026.10.01 · 인사이드인</div></div></button>
-      <button onclick="window.open('https://www.newswire.co.kr/newsRead.php?no=1040497','_blank','noopener')" class="ni-item"><div class="nth"><svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="60" fill="#1a2e4a"/><rect x="14" y="16" width="52" height="28" rx="3" fill="#243d5c"/><rect x="20" y="23" width="40" height="4" rx="2" fill="rgba(255,255,255,.24)"/><rect x="20" y="32" width="26" height="4" rx="2" fill="rgba(255,255,255,.12)"/></svg></div><div><div class="ni-title">1인가구협회, 국토부 '고시원 욕조 허용' 개정안 반대 입장 발표 — 정상주거 확대가 먼저</div><div class="ni-meta">2026.08.14 · 협회 입장문</div></div></button>
-      <button onclick="go('pg-news-press')" class="ni-item"><div class="nth"><svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="60" fill="#1a2e4a"/><rect x="10" y="18" width="60" height="7" rx="2" fill="rgba(255,255,255,.18)"/><rect x="10" y="31" width="42" height="4" rx="2" fill="rgba(255,255,255,.1)"/></svg></div><div><div class="ni-title">KSA 1인가구협회 창립총회 성료 — 2026년 4월 30일 성공적 출범</div><div class="ni-meta">2026.04.30 · 협회 소식</div></div></button>
-      <button onclick="go('pg-news-press')" class="ni-item"><div class="nth"><svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="60" fill="#243d5c"/><rect x="20" y="14" width="40" height="32" rx="3" fill="#1a2e4a"/><rect x="24" y="20" width="32" height="4" rx="1" fill="rgba(255,255,255,.22)"/></svg></div><div><div class="ni-title">1인가구 804만 시대 — 전체 가구의 36.1%, 통계청 '2025 통계로 보는 1인가구' 발표</div><div class="ni-meta">2025.12 · 1인가구 뉴스</div></div></button>
     </div>
     <div class="reveal reveal-d1">
       <div class="bh"><div class="bt">공지사항</div><button onclick="go('pg-news-notice')" class="bm">전체 보기 →</button></div>
