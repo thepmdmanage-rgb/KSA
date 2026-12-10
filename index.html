@@ -1223,6 +1223,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
     </div>
     <div class="reveal reveal-d1">
       <div class="bh"><div class="bt">공지사항</div><button onclick="go('pg-news-notice')" class="bm">전체 보기 →</button></div>
+      <button data-sem-from="2026-12-14" onclick="if(window.ksaSemApply){window.open(window.ksaSemApply,'_blank','noopener')}else{var p=document.getElementById('ksaSemPop');if(p){p.style.display='flex'}else{go('pg-seminar-schedule')}}" class="notice-row"><span class="nb nb-new">모집</span><span class="nr-title">1월 1인가구 세미나 〈13월의 월급, 내가 챙긴다〉 — 1.21(목) 19시 · 서울청년센터 강서 · 강사 요니나 · 무료·선착순 30명</span><span class="nr-date">12.14</span></button>
       <button onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSfqm2EUz-NdYT5f6C7dL_Qi8JYxgPM1k9gsa6qnLBek2Ipo_Q/viewform?usp=pp_url&amp;entry.1468485025=%ED%98%91%ED%9A%8C%20%EB%B8%94%EB%A1%9C%EA%B7%B8%C2%B7%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80','_blank','noopener')" class="notice-row"><span class="nb nb-n">마감</span><span class="nr-title">2026 1인가구 정책포럼 〈주거와 고립, 느슨한 연대로〉 — 12.11(금) 14~16시 · 국회의원회관 제1세미나실 · 사전 신청 12.4(금) 18시까지 ↗</span><span class="nr-date">11.20</span></button>
       <button onclick="go('pg-seminar-schedule')" class="notice-row"><span class="nb nb-n">마감</span><span class="nr-title">11월 1인가구 세미나 〈탕진 말고 가심비〉 — 11.18(수) 19시 · 용산 청년지음</span><span class="nr-date">11.03</span></button>
       <button onclick="go('pg-seminar-schedule')" class="notice-row"><span class="nb nb-n">마감</span><span class="nr-title">10월 청년 소비 세미나 〈월급은 그대로인데〉 — 10.22(목) 19시 · 용산 청년지음 커뮤니티홀 · 무료·선착순 30명</span><span class="nr-date">09.28</span></button>
@@ -2305,7 +2306,25 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
 </section>
 <section style="background:var(--navy);">
   <div class="w">
-    <div class="reveal" style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;max-width:940px;">
+    <div class="reveal" data-sem-from="2026-12-14" style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;max-width:940px;">
+      <img src="seminar-2027-01-feed.jpg?v=1" alt="1월 1인가구 세미나 〈13월의 월급, 내가 챙긴다〉 — 연말정산·청년 지원금·비상금, 1월에 한 번에. 2027.1.21(목) 저녁 7시 서울청년센터 강서 · 무료 · 선착순 30명. 강사 요니나" style="flex:1 1 240px;max-width:300px;width:100%;border-radius:var(--radius);border:1px solid rgba(255,255,255,.14);">
+      <div style="flex:3 1 360px;min-width:0;">
+      <div style="display:inline-block;background:var(--gold-light);color:var(--navy);font-weight:700;font-size:12px;letter-spacing:.05em;padding:5px 13px;border-radius:20px;margin-bottom:16px;">✨ 1월 1인가구 세미나 · 모집 중 (서울청년센터 강서와 함께)</div>
+      <h2 style="color:#fff;font-family:'Noto Sans KR',sans-serif;font-size:26px;font-weight:700;line-height:1.35;margin-bottom:14px;">〈13월의 월급, 내가 챙긴다〉 <span style="font-size:17px;font-weight:500;color:var(--gold-light);">— 연말정산·청년 지원금·비상금, 1월에 한 번에</span></h2>
+      <p style="color:rgba(255,255,255,.82);font-size:15px;line-height:1.9;margin-bottom:18px;">『요니나의 월급쟁이 재테크』 저자이자 유튜브 '요니나' 채널의 요니나 님과 함께 <strong style="color:#fff;">1월 연말정산에서 챙길 것, 2027년 청년 지원금(청년월세 등) 챙기는 법, 비상금·소비 관리</strong>를 정리합니다. 강의 1시간 30분 뒤에 질의응답 시간이 있습니다. 재테크가 처음이어도 괜찮습니다.</p>
+      <ul style="list-style:none;padding:0;margin:0 0 18px;color:rgba(255,255,255,.9);font-size:14px;line-height:2.1;">
+        <li>📅 2027.1.21(목) 19:00~21:00 · 📍 서울청년센터 강서 (세부 공간은 신청 인원에 따라 1월 중 안내)</li>
+        <li>🎤 강사 요니나 (유튜브 '요니나', 『요니나의 월급쟁이 재테크』 저자)</li>
+        <li>🎟️ 사회초년생인 1인가구 청년, 그리고 주제에 관심 있는 분 누구나 · 선착순 30명 · 무료</li>
+        <li>🤝 공동주최 서울청년센터 강서 · 1인가구협회</li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="btn-gold ksa-sem-apply" disabled style="opacity:.85;cursor:default;">신청은 곧 열립니다</button>
+        <button type="button" onclick="ksaOpenIntro()" class="btn-gold">▶ 협회 소개 영상 보기</button>
+      </div>
+      </div>
+    </div>
+    <div class="reveal" data-sem-until="2026-12-14" style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;max-width:940px;">
       <img src="seminar-2026-11-poster.jpg" alt="11월 1인가구 세미나 〈탕진 말고 가심비〉 — 돈은 썼는데 마음까지 채워진 적, 있어요? 연사 잘살지현(유튜브 '잘살지현'), 2026.11.18(수) 저녁 7시, 용산 청년지음" style="flex:1 1 240px;max-width:300px;width:100%;border-radius:var(--radius);border:1px solid rgba(255,255,255,.14);">
       <div style="flex:3 1 360px;min-width:0;">
       <div style="display:inline-block;background:var(--gold-light);color:var(--navy);font-weight:700;font-size:12px;letter-spacing:.05em;padding:5px 13px;border-radius:20px;margin-bottom:16px;">✨ 11월 1인가구 세미나 · 종료 (11.18 용산 청년지음 '지음콜라보'와 함께)</div>
@@ -3307,6 +3326,58 @@ if (document.readyState !== 'loading') routeFromHash();
 })();
 </script>
 <!-- /12월 정책포럼 팝업 -->
+<!-- ██ 1월 세미나 팝업 (2026-12-10 사무국장 지시 「다음주 월요일부터 1월 세미나 영상과 포스터, 모집 폼 띄워」). 12/14(월) 0시부터 1/21(목) 19시까지 표시. 왼쪽 포스터(스토리판), 오른쪽 쇼츠 4편(e4_v3). APPLY에 신청 링크를 넣으면 포스터·아래 줄이 신청 폼으로 연결되고, YT에 유튜브 ID를 넣으면 유튜브 퍼가기로 바뀜. 미리보기: ?sempop=1 ██ -->
+<div id="ksaSemPop" class="ksa-cpop" role="dialog" aria-modal="true" aria-label="1월 1인가구 세미나 안내" style="display:none;">
+  <div class="ksa-cpop-box">
+    <button class="ksa-cpop-x" onclick="ksaCloseSemPop()" aria-label="닫기">&times;</button>
+    <div class="ksa-cpop-media">
+      <div class="ksa-cpop-img" id="ksaSemPoster"><img src="seminar-2027-01-poster.jpg?v=1" alt="1월 1인가구 세미나 〈13월의 월급, 내가 챙긴다〉 — 연말정산·청년 지원금·비상금, 1월에 한 번에. 2027.1.21(목) 저녁 7시 서울청년센터 강서 · 무료 · 선착순 30명. 강사 요니나(유튜브 '요니나'). 공동주최 서울청년센터 강서 × 1인가구협회"></div>
+      <div class="ksa-cpop-video" id="ksaSemVideoBox"><video id="ksaSemVideo" muted playsinline controls loop preload="none" poster="seminar-2027-01-shorts-04.jpg" aria-label="1월 세미나 홍보 쇼츠"><source src="seminar-2027-01-shorts-04.mp4" type="video/mp4"></video></div>
+    </div>
+    <div class="ksa-cpop-apply" id="ksaSemBar" style="cursor:default">1월 세미나 〈13월의 월급, 내가 챙긴다〉 · 1.21(목) 19시 · 서울청년센터 강서 · 무료 · 신청은 곧 열립니다</div>
+  </div>
+</div>
+<style>
+#ksaSemPop{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:64px 16px 16px;overflow-y:auto;background:transparent;pointer-events:none;}
+#ksaSemPop .ksa-cpop-box{--ph:min(660px,max(calc(100dvh - 220px),min(480px,calc(100dvh - 190px))),calc((100vw - 32px) / 1.125));position:relative;margin-top:46px;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.5);display:flex;flex-direction:column;pointer-events:auto;}
+#ksaSemPop .ksa-cpop-media{display:flex;height:var(--ph);background:#0f1e33;border-radius:16px 16px 0 0;overflow:hidden;}
+#ksaSemPop .ksa-cpop-img{display:block;height:100%;aspect-ratio:1080/1920;flex:0 0 auto;background:#efece6;}
+#ksaSemPop .ksa-cpop-img img{display:block;width:100%;height:100%;object-fit:cover;}
+#ksaSemPop .ksa-cpop-video{height:100%;aspect-ratio:9/16;flex:0 0 auto;background:#000;}
+#ksaSemPop .ksa-cpop-video video,#ksaSemPop .ksa-cpop-video iframe{display:block;width:100%;height:100%;border:0;object-fit:cover;background:#000;}
+#ksaSemPop .ksa-cpop-apply{display:block;background:#1fb5ad;color:#fff;font-weight:700;font-size:14.5px;line-height:1.5;text-align:center;padding:14px 16px;text-decoration:none;border-radius:0 0 16px 16px;word-break:keep-all;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;}
+#ksaSemPop a.ksa-cpop-apply:hover{background:#18978f;}
+#ksaSemPop .ksa-cpop-x{position:absolute;top:-46px;right:0;z-index:2;width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,255,255,.92);color:#1C2B49;font-size:23px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+@media (max-width:560px){#ksaSemPop .ksa-cpop-apply{font-size:14px;padding:12px;}}
+</style>
+<script>
+(function(){
+  var START=new Date('2026-12-14T00:00:00+09:00'), END=new Date('2027-01-21T19:00:00+09:00');
+  var APPLY='', YT='';
+  window.ksaSemApply=APPLY;
+  var force=/[?&]sempop=1/.test(location.search), now=new Date();
+  window.ksaCloseSemPop=function(){var el=document.getElementById('ksaSemPop');if(!el)return;var v=document.getElementById('ksaSemVideo');if(v)v.pause();el.style.display='none';};
+  function init(){
+    // 공지 줄: 12/14 전에는 숨김
+    document.querySelectorAll('[data-sem-from]').forEach(function(r){if(!force&&now<START)r.style.display='none';});
+    document.querySelectorAll('[data-sem-until]').forEach(function(r){if(force||now>=START)r.style.display='none';});
+    if(APPLY){document.querySelectorAll('.ksa-sem-apply').forEach(function(b){b.disabled=false;b.textContent='📝 1월 세미나 신청하기 →';b.onclick=function(){window.open(APPLY,'_blank','noopener');};});}
+    var el=document.getElementById('ksaSemPop');if(!el)return;
+    if(!force&&(now<START||now>END)){el.parentNode.removeChild(el);return;}
+    if(APPLY){
+      var bar=document.getElementById('ksaSemBar'),a=document.createElement('a');a.href=APPLY;a.target='_blank';a.rel='noopener';a.className='ksa-cpop-apply';
+      a.textContent='📝 1월 세미나 신청하기 · 1.21(목) 19시 · 서울청년센터 강서 · 무료 · 선착순 30명 →';bar.parentNode.replaceChild(a,bar);
+      var pb=document.getElementById('ksaSemPoster'),pa=document.createElement('a');pa.href=APPLY;pa.target='_blank';pa.rel='noopener';pa.className='ksa-cpop-img';pa.setAttribute('aria-label','1월 세미나 신청 폼 열기 (새 창)');pa.innerHTML=pb.innerHTML;pb.parentNode.replaceChild(pa,pb);
+    }
+    if(YT){document.getElementById('ksaSemVideoBox').innerHTML='<iframe src="https://www.youtube.com/embed/'+YT+'?autoplay=1&mute=1&loop=1&playlist='+YT+'&playsinline=1&rel=0" title="1월 세미나 홍보 쇼츠" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';}
+    else{var v=document.getElementById('ksaSemVideo');var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}
+    el.style.display='flex';
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&el.style.display!=='none')ksaCloseSemPop();});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- /1월 세미나 팝업 -->
 <!-- ██ 협회 소개 영상 (2026-10-27) — 유튜브에 올리면 YT_ID만 채우면 유튜브 재생으로 바뀐다 ██ -->
 <div id="ksaIntro" class="ksa-vmodal" role="dialog" aria-modal="true" aria-label="KSA 1인가구협회 소개 영상" onclick="if(event.target===this)ksaCloseIntro()">
   <div class="vm-box">
