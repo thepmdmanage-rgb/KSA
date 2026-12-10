@@ -3331,7 +3331,7 @@ if (document.readyState !== 'loading') routeFromHash();
   <div class="ksa-cpop-box">
     <button class="ksa-cpop-x" onclick="ksaCloseSemPop()" aria-label="닫기">&times;</button>
     <div class="ksa-cpop-media">
-      <div class="ksa-cpop-img" id="ksaSemPoster"><img src="seminar-2027-01-poster.jpg?v=1" alt="1월 1인가구 세미나 〈13월의 월급, 내가 챙긴다〉 — 연말정산·청년 지원금·비상금, 1월에 한 번에. 2027.1.21(목) 저녁 7시 서울청년센터 강서 · 무료 · 선착순 30명. 강사 요니나(유튜브 '요니나'). 공동주최 서울청년센터 강서 × 1인가구협회"></div>
+      <div class="ksa-cpop-img" id="ksaSemPoster"><img src="seminar-2027-01-poster.jpg?v=2" alt="1월 1인가구 세미나 〈13월의 월급, 내가 챙긴다〉 — 연말정산·청년 지원금·비상금, 1월에 한 번에. 2027.1.21(목) 저녁 7시 서울청년센터 강서 · 무료 · 선착순 30명. 강사 요니나(유튜브 '요니나'). 공동주최 서울청년센터 강서 × 1인가구협회"></div>
       <div class="ksa-cpop-video" id="ksaSemVideoBox"><video id="ksaSemVideo" muted playsinline controls loop preload="none" poster="seminar-2027-01-shorts-04.jpg" aria-label="1월 세미나 홍보 쇼츠"><source src="seminar-2027-01-shorts-04.mp4" type="video/mp4"></video></div>
     </div>
     <div class="ksa-cpop-apply" id="ksaSemBar" style="cursor:default">1월 세미나 〈13월의 월급, 내가 챙긴다〉 · 1.21(목) 19시 · 서울청년센터 강서 · 무료 · 신청은 곧 열립니다</div>
@@ -3353,7 +3353,7 @@ if (document.readyState !== 'loading') routeFromHash();
 <script>
 (function(){
   var START=new Date('2026-12-14T00:00:00+09:00'), END=new Date('2027-01-21T19:00:00+09:00');
-  var APPLY='', YT='';
+  var APPLY='https://docs.google.com/forms/d/e/1FAIpQLSdwjXTcUPZsxheKEUl0kk5e1dvapdTCHRcsRsmgq4bi_BIdtw/viewform?entry.1468485025=%ED%98%91%ED%9A%8C+%EB%B8%94%EB%A1%9C%EA%B7%B8%C2%B7%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80', YT='';
   window.ksaSemApply=APPLY;
   var force=/[?&]sempop=1/.test(location.search), now=new Date();
   window.ksaCloseSemPop=function(){var el=document.getElementById('ksaSemPop');if(!el)return;var v=document.getElementById('ksaSemVideo');if(v)v.pause();el.style.display='none';};
