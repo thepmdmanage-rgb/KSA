@@ -2320,7 +2320,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
       </ul>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <button type="button" class="btn-gold ksa-sem-apply" disabled style="opacity:.85;cursor:default;">신청은 곧 열립니다</button>
-        <button type="button" onclick="ksaOpenIntro()" class="btn-gold">▶ 협회 소개 영상 보기</button>
+        <button type="button" onclick="ksaOpenIntro()" class="btn-gold ksa-sem-shorts">▶ 협회 소개 영상 보기</button>
       </div>
       </div>
     </div>
@@ -3353,7 +3353,7 @@ if (document.readyState !== 'loading') routeFromHash();
 <script>
 (function(){
   var START=new Date('2026-12-14T00:00:00+09:00'), END=new Date('2027-01-21T19:00:00+09:00');
-  var APPLY='https://docs.google.com/forms/d/e/1FAIpQLSdwjXTcUPZsxheKEUl0kk5e1dvapdTCHRcsRsmgq4bi_BIdtw/viewform?entry.1468485025=%ED%98%91%ED%9A%8C+%EB%B8%94%EB%A1%9C%EA%B7%B8%C2%B7%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80', YT='';
+  var YT_AT=new Date('2026-12-15T18:00:00+09:00'); var APPLY='https://docs.google.com/forms/d/e/1FAIpQLSdwjXTcUPZsxheKEUl0kk5e1dvapdTCHRcsRsmgq4bi_BIdtw/viewform?entry.1468485025=%ED%98%91%ED%9A%8C+%EB%B8%94%EB%A1%9C%EA%B7%B8%C2%B7%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80', YT=(new Date()>=YT_AT)?'mG18RUPRuCs':'';
   window.ksaSemApply=APPLY;
   var force=/[?&]sempop=1/.test(location.search), now=new Date();
   window.ksaCloseSemPop=function(){var el=document.getElementById('ksaSemPop');if(!el)return;var v=document.getElementById('ksaSemVideo');if(v)v.pause();el.style.display='none';};
@@ -3361,6 +3361,7 @@ if (document.readyState !== 'loading') routeFromHash();
     // 공지 줄: 12/14 전에는 숨김
     document.querySelectorAll('[data-sem-from]').forEach(function(r){if(!force&&now<START)r.style.display='none';});
     document.querySelectorAll('[data-sem-until]').forEach(function(r){if(force||now>=START)r.style.display='none';});
+    if(YT){document.querySelectorAll('.ksa-sem-shorts').forEach(function(b){b.textContent='▶ 세미나 쇼츠 보기';b.onclick=function(){window.open('https://youtube.com/shorts/'+YT,'_blank','noopener');};});}
     if(APPLY){document.querySelectorAll('.ksa-sem-apply').forEach(function(b){b.disabled=false;b.textContent='📝 1월 세미나 신청하기 →';b.onclick=function(){window.open(APPLY,'_blank','noopener');};});}
     var el=document.getElementById('ksaSemPop');if(!el)return;
     if(!force&&(now<START||now>END)){el.parentNode.removeChild(el);return;}
