@@ -363,6 +363,70 @@ footer { background: #0d1b2e; color: rgba(255,255,255,.5); padding: 56px 0 26px;
 .tl-tag.sem { background:var(--teal-pale); color:var(--teal); } .tl-tag.pol { background:#eef1f6; color:var(--navy); } .tl-tag.pub { background:var(--gold-pale); color:#8a6a1f; } .tl-tag.net { background:#f3eef7; color:#5b3d7a; }
 .tl-content h4 { font-size:16px; } .tl-content p { font-size:14px; } .tl-year { font-size:24px; }
 .tl-media { display:flex; gap:10px; flex-wrap:wrap; margin-top:28px; }
+.lib-btn em{font-style:normal;font-size:12px;opacity:.7;margin-left:3px;}
+#pg-research-library .lib-btn{font-size:14px;padding:8px 18px;}
+.lib-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.lib-card{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--border-light);border-top:3px solid var(--teal);border-radius:10px;padding:18px 20px;text-decoration:none;color:inherit;transition:box-shadow var(--transition),transform var(--transition),border-color var(--transition);}
+.lib-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.lib-card.lc-ksa{border-top-color:var(--navy);}.lib-card.lc-seminar{border-top-color:var(--gold);}.lib-card.lc-jp{border-top-color:#c0392b;}.lib-card.lc-eu{border-top-color:#2f4fa8;}
+.lib-ic{flex-shrink:0;width:44px;height:44px;border-radius:10px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.lib-body{flex:1;min-width:0;display:flex;flex-direction:column;}
+.lib-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+.lib-card .lib-cat{font-size:12px;padding:2px 8px;}
+.lib-card .lib-meta{font-size:13px;margin:0;color:var(--muted-light);}
+.lib-card .lib-title{font-size:16px;font-weight:700;color:var(--navy);line-height:1.45;word-break:keep-all;}
+.lib-sum{font-size:14px;color:var(--muted);line-height:1.65;margin-top:5px;word-break:keep-all;}
+.lib-go{font-size:13.5px;font-weight:700;color:var(--teal);margin-top:10px;}
+.lib-card:hover .lib-go{color:var(--navy);}
+.lib-intl-note{background:var(--teal-pale);color:var(--teal);border-radius:8px;padding:12px 16px;font-size:14px;margin:0 0 16px;}
+.lib-foot{font-size:13.5px;color:var(--muted-light);margin-top:22px;}
+@media (max-width:760px){.lib-grid{grid-template-columns:1fr;}}
+.op-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 26px;}
+.op-stats div{background:var(--navy);color:#fff;border-radius:10px;padding:18px 20px;border-bottom:3px solid var(--gold);}
+.op-stats b{display:block;font-size:30px;color:var(--gold-light);line-height:1.1;margin-bottom:4px;}
+.op-stats span{font-size:14px;color:rgba(255,255,255,.82);line-height:1.5;word-break:keep-all;}
+.op-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.op-card{background:#fff;border:1px solid var(--border-light);border-left:4px solid var(--teal);border-radius:10px;padding:20px 22px;display:flex;flex-direction:column;transition:box-shadow var(--transition),transform var(--transition);}
+.op-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.op-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;}
+.op-date{font-size:13px;font-weight:700;color:var(--navy);}
+.op-to{font-size:13px;color:var(--muted);}
+.op-st{margin-left:auto;font-size:12px;font-weight:700;padding:3px 9px;border-radius:3px;}
+.op-no{background:#fdecea;color:#b3261e;}.op-yes{background:var(--teal-pale);color:var(--teal);}.op-pro{background:var(--gold-pale);color:#8a6a1f;}
+.op-card h3{font-size:17px;color:var(--navy);line-height:1.45;margin:0 0 8px;word-break:keep-all;}
+.op-card p{font-size:14.5px;color:var(--muted);line-height:1.75;margin:0 0 14px;word-break:keep-all;flex:1;}
+.op-go{align-self:flex-start;font-size:14px;font-weight:700;color:var(--teal);background:none;border:none;padding:0;cursor:pointer;text-decoration:none;font-family:'Noto Sans KR',sans-serif;}
+.op-go:hover{color:var(--navy);text-decoration:underline;}
+.op-more{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--muted);}
+#pg-programs-research .rp-card{padding:28px 24px;border-top:none;border-left:4px solid var(--teal);background:linear-gradient(180deg,#fff,#fbfaf6);}
+#pg-programs-research .rp-n{font-size:12px;}
+#pg-programs-research .rp-card h3{font-size:19px;}
+#pg-programs-research .rp-card p{font-size:15px;line-height:1.75;}
+#pg-programs-research .rp-card:nth-child(3n+2){border-left-color:var(--gold);}#pg-programs-research .rp-card:nth-child(3n){border-left-color:var(--navy);}
+@media (max-width:760px){.op-stats,.op-grid{grid-template-columns:1fr;}}
+#pg-news-notice .notice-item{padding:20px 24px;border-left:4px solid var(--border);box-shadow:0 1px 2px rgba(26,46,74,.04);margin-bottom:10px;transition:box-shadow var(--transition),border-color var(--transition);}
+#pg-news-notice .notice-item:hover{box-shadow:var(--shadow-md);border-left-color:var(--teal);}
+#pg-news-notice .notice-accordion[data-cats*="imp"] .notice-item{border-left-color:var(--navy);}
+#pg-news-notice .notice-accordion[data-cats*="recruit"] .notice-item{border-left-color:var(--gold);}
+#pg-news-notice .ni-h4{font-size:16.5px;font-weight:600;}
+#pg-news-notice .ni-meta2{font-size:13px;}
+#pg-news-notice .nbadge{font-size:12px;padding:3px 9px;}
+#pg-news-notice .ni-num{font-size:15px;color:var(--teal);min-width:28px;}
+#pg-news-notice .notice-detail{font-size:15px;line-height:1.9;}
+#pg-news-notice .pinned-area{background:var(--gold-pale);border:1px solid rgba(196,154,60,.3);border-radius:12px;padding:14px 14px 6px;margin-bottom:18px;}
+#pg-news-notice .pinned-area::before{content:"고정 공지";display:block;font-size:13px;font-weight:700;color:#8a6a1f;margin:0 4px 10px;}
+#pg-news-notice .nf-btn{font-size:14px;padding:8px 20px;}
+.nt-feat{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:0 0 30px;}
+.nt-card{position:relative;display:block;border-radius:12px;overflow:hidden;min-height:260px;color:#fff;text-align:left;border:none;padding:0;cursor:pointer;font-family:'Noto Sans KR',sans-serif;background:var(--navy);box-shadow:var(--shadow-md);}
+.nt-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.nt-card:hover img{transform:scale(1.04);}
+.nt-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,22,38,0) 30%,rgba(13,22,38,.88));}
+.nt-card .nt-tx{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;z-index:1;}
+.nt-card .nt-k{display:inline-block;font-size:12px;font-weight:700;background:var(--gold);color:var(--navy-dark);padding:3px 9px;border-radius:3px;margin-bottom:8px;}
+.nt-card .nt-t{display:block;font-size:20px;font-weight:700;line-height:1.4;word-break:keep-all;}
+.nt-card .nt-d{display:block;font-size:14px;opacity:.85;margin-top:4px;}
+.nt-card.sem img{object-position:center top;}
+@media (max-width:760px){.nt-feat{grid-template-columns:1fr;}.nt-card{min-height:220px;}}
 .btn-teal-sm { background:var(--teal); color:#fff; border:none; padding:11px 22px; border-radius:4px; font-size:14px; font-weight:600; cursor:pointer; font-family:'Noto Sans KR',sans-serif; }
 .btn-outline-sm { background:#fff; color:var(--navy); border:1.5px solid var(--border); padding:10px 22px; border-radius:4px; font-size:14px; font-weight:600; cursor:pointer; font-family:'Noto Sans KR',sans-serif; }
 .btn-teal-sm:hover { background:var(--navy); } .btn-outline-sm:hover { border-color:var(--teal); color:var(--teal); }
@@ -1478,6 +1542,10 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
 <main>
 <section class="notice-sec">
   <div class="w">
+    <div class="nt-feat reveal">
+      <button type="button" class="nt-card" onclick="ksaOpenNotice('forum-2026-result')"><img src="notice-forum-2026-12-group.jpg" alt="" loading="lazy"><span class="nt-tx"><span class="nt-k">성료</span><span class="nt-t">2026 1인가구 정책포럼 「주거와 고립, 느슨한 연대로」</span><span class="nt-d">2026.12.11 · 국회의원회관 · 결과 보기 →</span></span></button>
+      <button type="button" class="nt-card sem" onclick="if(window.ksaSemApply){window.open(window.ksaSemApply,'_blank','noopener')}else{var p=document.getElementById('ksaSemPop');if(p){p.style.display='flex'}else{go('pg-seminar-schedule')}}"><img src="seminar-2027-01-feed.jpg?v=2" alt="" loading="lazy"><span class="nt-tx"><span class="nt-k">모집</span><span class="nt-t">1월 세미나 〈13월의 월급, 내가 챙긴다〉</span><span class="nt-d">2027.1.21(목) 저녁 7시 · 서울청년센터 강서</span></span></button>
+    </div>
     <div class="notice-info reveal" style="margin-bottom:22px;"><span class="hang">📌 자주 찾는 정보로 바로 이동하실 수 있습니다.</span></div>
     <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:8px;">
       <a href="https://ksaofficial.imweb.me/info" target="_blank" rel="noopener" style="display:block;padding:30px 28px;border:1px solid var(--border-light);border-radius:var(--radius);background:var(--white);text-decoration:none;">
@@ -2069,6 +2137,25 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
     </div>
   </div>
 </section>
+<section style="background:var(--white);" id="research-opinions">
+  <div class="w">
+    <div class="sl reveal">SUBMITTED OPINIONS</div>
+    <h2 class="st reveal reveal-d1">실제로 제출한 정책 의견</h2>
+    <div class="dg reveal reveal-d1"></div>
+    <div class="op-stats reveal reveal-d1"><div><b>8건</b><span>2026년 제출 의견</span></div><div><b>4곳</b><span>국회·국토교통부·성평등가족부·국민참여입법센터</span></div><div><b>1건</b><span>개정안 재검토로 이어짐(고시원 기준)</span></div></div>
+    <div class="op-grid reveal reveal-d2">
+      <div class="op-card"><div class="op-top"><span class="op-date">2026.08.13</span><span class="op-to">국토교통부</span><span class="op-st op-no">반대</span></div><h3>「다중생활시설 건축기준」 일부개정고시(안)</h3><p>고시원 개별실 욕조 허용·학습시설 의무 폐지에 반대했습니다. 고시원을 주거로 강화하기보다 1인가구가 고시원에 머물지 않아도 되도록 정상 주거를 넓혀야 한다고 제안했습니다.</p><button type="button" class="op-go" onclick="go('pg-news-press')">의견서 전문 보기 →</button></div>
+      <div class="op-card"><div class="op-top"><span class="op-date">2026.08</span><span class="op-to">성평등가족부</span><span class="op-st op-pro">제안</span></div><h3>1인가구 데이터 확보·개방 의견</h3><p>1인가구 정책의 근거가 되는 통계·행정 데이터를 확보하고 개방해 달라는 의견을 냈습니다.</p><button type="button" class="op-go" onclick="go('pg-research-library')">1인가구 자료실 보기 →</button></div>
+      <div class="op-card"><div class="op-top"><span class="op-date">2026.09</span><span class="op-to">국회</span><span class="op-st op-pro">보완</span></div><h3>「고독사 예방 및 관리에 관한 법률」 전부개정법률안</h3><p>혼자 산다는 사실만으로 위험군으로 보지 않도록, ‘고독사’ 대신 관계 단절에 초점을 둔 ‘고립사’ 관점을 제안했습니다.</p><button type="button" class="op-go" onclick="ksaOpenIntro()">협회 소개 영상에서 보기 ▶</button></div>
+      <div class="op-card"><div class="op-top"><span class="op-date">2026.11.18</span><span class="op-to">국회 입법예고</span><span class="op-st op-yes">찬성·보완</span></div><h3>「노인복지법」 일부개정법률안 (의안번호 2222500)</h3><p>재가노인지원센터의 법적 근거 마련에 찬성하고, 혼자 산다는 이유만으로 위험군으로 보지 않도록 하며 정보 연계 때 본인 설명·거부권을 보장하자고 제안했습니다.</p><a class="op-go" href="https://pal.assembly.go.kr/napal/lgsltpa/lgsltpaOngoing/view.do?lgsltPaId=PRC_AA52DD98452E49BFB17E48A8211B64" target="_blank" rel="noopener">입법예고 원문 ↗</a></div>
+      <div class="op-card"><div class="op-top"><span class="op-date">2026.11.18</span><span class="op-to">국민참여입법센터</span><span class="op-st op-yes">찬성·보완</span></div><h3>「노인복지법 시행규칙」 일부개정령안</h3><p>퇴원 고령자 단기 주거지원, 독거노인종합지원센터 근거 신설, 노인복지주택 계속 거주에 찬성하고 비낙인 원칙과 정기 안부 확인을 제안했습니다.</p><a class="op-go" href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/89004" target="_blank" rel="noopener">입법예고 원문 ↗</a></div>
+      <div class="op-card"><div class="op-top"><span class="op-date">2026.11.18</span><span class="op-to">국민참여입법센터</span><span class="op-st op-yes">찬성·보완</span></div><h3>「사회보장급여법 시행령」 일부개정령안</h3><p>본인 동의 없는 직권신청 제도에 찬성하되, 고독사위험자 발굴 조항은 실제 위기가 확인된 경우로 한정하고 본인 통지·철회를 보장하자고 제안했습니다.</p><a class="op-go" href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/89256" target="_blank" rel="noopener">입법예고 원문 ↗</a></div>
+      <div class="op-card"><div class="op-top"><span class="op-date">2026.11.18</span><span class="op-to">국민참여입법센터</span><span class="op-st op-yes">찬성·보완</span></div><h3>「사회보장급여법 시행규칙」 일부개정령안</h3><p>맞춤형 급여 안내의 5년 유효기간 폐지에 찬성하고, 안내 때마다 중지 방법을 표시하도록 제안했습니다.</p><a class="op-go" href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/89254" target="_blank" rel="noopener">입법예고 원문 ↗</a></div>
+      <div class="op-card"><div class="op-top"><span class="op-date">2026.11.18</span><span class="op-to">국민참여입법센터</span><span class="op-st op-yes">찬성·보완</span></div><h3>「국민기초생활 보장법 시행령」 일부개정령안</h3><p>직권신청 대상 구체화와 금융정보 조사를 수급권자 본인으로 한정한 것에 찬성하고, 신청 뒤 본인 통지·철회 보장을 제안했습니다.</p><a class="op-go" href="https://opinion.lawmaking.go.kr/gcom/ogLmPp/89258" target="_blank" rel="noopener">입법예고 원문 ↗</a></div>
+    </div>
+    <div class="op-more reveal reveal-d2"><button type="button" class="btn-teal-sm" onclick="go('pg-news-press')">정책 의견서 전문 보기 →</button><span>의견서 원문은 뉴스·보도 &gt; 정책 의견서에 그대로 실려 있습니다.</span></div>
+  </div>
+</section>
 <section style="background:var(--cream);">
   <div class="w">
     <div class="sl reveal">PUBLICATIONS</div>
@@ -2476,140 +2563,60 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
         <div style="font-size:13px;color:var(--muted);line-height:1.5;">국가데이터처·성평등가족부 등에 흩어진 1인가구 공공데이터를 한곳에 모은 참고형 허브 (새 창)</div>
       </div>
     </a>
-    <div class="lib-filter reveal reveal-d2">
-      <button class="lib-btn active" data-cat="all">전체</button>
-      <button class="lib-btn" data-cat="survey">실태조사·보고서</button>
-      <button class="lib-btn" data-cat="policy">정책 제언</button>
-      <button class="lib-btn" data-cat="seminar">세미나 자료</button>
-      <button class="lib-btn" data-cat="gov">정부·기관 자료</button>
-      <button class="lib-btn" data-cat="intl">해외 참고 자료</button>
+    <div class="lib-filter reveal reveal-d2" role="group" aria-label="자료 분류">
+      <button class="lib-btn active" data-cat="all">전체 <em>41</em></button>
+      <button class="lib-btn" data-cat="ksa">협회 발간물 <em>7</em></button>
+      <button class="lib-btn" data-cat="survey">실태조사·통계 <em>10</em></button>
+      <button class="lib-btn" data-cat="policy">정책·연구 <em>5</em></button>
+      <button class="lib-btn" data-cat="seminar">세미나 자료 <em>3</em></button>
+      <button class="lib-btn" data-cat="jp">해외 · 일본 <em>6</em></button>
+      <button class="lib-btn" data-cat="eu">해외 · 유럽 <em>10</em></button>
     </div>
-    <a href="#" onclick="go('pg-lib-bizplan');return false;" class="lib-row reveal reveal-d2">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">2025 창립 사업계획서</div>
-        <div class="lib-meta">1인가구협회 · 2025.05</div>
-      </div>
-      <span class="lib-cat">실태조사·보고서</span>
-      <span class="lib-dl">아티클 보기 →</span>
-    </a>
-    <a href="#" onclick="go('pg-lib-housing');return false;" class="lib-row reveal reveal-d2">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">1인가구 주거 안정 정책 제언서</div>
-        <div class="lib-meta">1인가구협회 · 발간 준비 중</div>
-      </div>
-      <span class="lib-cat">정책 제언</span>
-      <span class="lib-dl">아티클 보기 →</span>
-    </a>
-    <a href="https://mods.go.kr/board.es?mid=a10301030300&amp;bid=211&amp;act=view&amp;list_no=445516" target="_blank" rel="noopener" class="lib-row reveal reveal-d3">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">2025년 하반기 지역별고용조사 — 맞벌이·1인가구 취업 현황</div>
-        <div class="lib-meta">국가데이터처(통계청) · 2026.06</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://mods.go.kr/board.es?mid=a10301060500&amp;bid=10820&amp;act=view&amp;list_no=442130" target="_blank" rel="noopener" class="lib-row reveal reveal-d3">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">2025 통계로 보는 1인가구</div>
-        <div class="lib-meta">국가데이터처(통계청) · 2025.12</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://mods.go.kr/board.es?mid=a10301060500&amp;bid=10820&amp;act=view&amp;list_no=434103" target="_blank" rel="noopener" class="lib-row reveal reveal-d3">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">2024 통계로 보는 1인가구</div>
-        <div class="lib-meta">국가데이터처(통계청) · 2024.12</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://mods.go.kr/board.es?mid=a80301010500&amp;bid=12000&amp;act=view&amp;list_no=442501" target="_blank" rel="noopener" class="lib-row reveal reveal-d3">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">데이터로 보는 강원 생애단계별 1인가구 현황</div>
-        <div class="lib-meta">강원지방데이터청 · 2025.12</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://mods.go.kr/board.es?mid=a60301010500&amp;bid=11802&amp;act=view&amp;list_no=437778" target="_blank" rel="noopener" class="lib-row reveal reveal-d3">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">동남권 1인가구의 생애단계별 현황 및 특성</div>
-        <div class="lib-meta">동남지방데이터청 · 2025.07</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://mods.go.kr/board.es?mid=a50301010600&amp;bid=5148&amp;act=view&amp;list_no=436744" target="_blank" rel="noopener" class="lib-row reveal reveal-d3">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">[기획보도] 호남·제주지역 1인 가구 변화상</div>
-        <div class="lib-meta">호남지방데이터청 · 2025.05</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://kostat.go.kr/board.es?mid=a10301010000&amp;bid=10820&amp;act=view&amp;list_no=428414" target="_blank" rel="noopener" class="lib-row reveal reveal-d3">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">2023 인구주택총조사 — 1인가구 현황</div>
-        <div class="lib-meta">통계청 · 2024.01</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://repository.kihasa.re.kr/bitstream/201002/41183/6/%EB%B3%B4%EA%B1%B4%EC%82%AC%ED%9A%8C%EC%97%B0%EA%B5%AC.2022.V042.N04_09.pdf" target="_blank" rel="noopener" class="lib-row reveal reveal-d3">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">1인가구의 외로움·사회적 고립 및 정신건강 연구</div>
-        <div class="lib-meta">한국보건사회연구원(보건사회연구) · 2022</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://1in.seoul.go.kr/front/board/boardContentsListPage.do?board_id=2" target="_blank" rel="noopener" class="lib-row reveal reveal-d4">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">서울시 1인가구 생활실태 조사</div>
-        <div class="lib-meta">서울 1인가구 포털(서울시) · 2023</div>
-      </div>
-      <span class="lib-cat">정부·기관 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="https://www.cao.go.jp/kodoku_koritsu/" target="_blank" rel="noopener" class="lib-row reveal reveal-d4">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">일본 고독·고립 대책 (2023 추진법·2024 중점계획)</div>
-        <div class="lib-meta">일본 내각부(內閣府) · 2024</div>
-      </div>
-      <span class="lib-cat">해외 참고 자료</span>
-      <span class="lib-dl">⬇ 바로가기</span>
-    </a>
-    <a href="https://www.gov.uk/government/publications/social-connection-framework/social-connection-framework" target="_blank" rel="noopener" class="lib-row reveal reveal-d4">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">영국 외로움 대응 정책 (Social Connection Framework)</div>
-        <div class="lib-meta">영국 정부(GOV.UK) · 2025</div>
-      </div>
-      <span class="lib-cat">해외 참고 자료</span>
-      <span class="lib-dl">⬇ 다운로드</span>
-    </a>
-    <a href="#" onclick="go('pg-lib-finance');return false;" class="lib-row reveal reveal-d5">
-      <div class="lib-icon pdf">📄</div>
-      <div style="flex:1">
-        <div class="lib-title">1인가구 금융소외 개선 방안</div>
-        <div class="lib-meta">1인가구협회 · 발간 준비 중</div>
-      </div>
-      <span class="lib-cat">정책 제언</span>
-      <span class="lib-dl">아티클 보기 →</span>
-    </a>
+    <div class="lib-intl-note" id="libIntlNote" hidden>일본·유럽 자료는 매월 새 발표를 확인해 갱신합니다. 최근 확인 <b>2026.12.15</b></div>
+    <div class="lib-grid reveal reveal-d2" id="libGrid">
+      <a href="policy-brief-2026-11.html" target="_blank" rel="noopener" class="lib-card lc-ksa" data-cat="ksa"><span class="lib-ic" aria-hidden="true">📘</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">협회 발간물</span><span class="lib-meta">1인가구협회 정책위원회 · 2026.12</span></span><span class="lib-title">월간 정책브리핑 2026년 11월호</span><span class="lib-sum">고립 예방 법안을 올린 국회, 겨울 위기가구를 먼저 찾는 정부</span><span class="lib-go">열어 보기 ↗</span></span></a>
+      <a href="policy-brief-2026-q3.html" target="_blank" rel="noopener" class="lib-card lc-ksa" data-cat="ksa"><span class="lib-ic" aria-hidden="true">📘</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">협회 발간물</span><span class="lib-meta">1인가구협회 정책위원회 · 2026.10</span></span><span class="lib-title">분기 정책브리핑 2026년 3분기호</span><span class="lib-sum">2030년 주거 계획 속 혼자 사는 사람의 몫</span><span class="lib-go">열어 보기 ↗</span></span></a>
+      <a href="newsletter-26.html" target="_blank" rel="noopener" class="lib-card lc-ksa" data-cat="ksa"><span class="lib-ic" aria-hidden="true">📘</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">협회 발간물</span><span class="lib-meta">1인가구협회 · 2026.12</span></span><span class="lib-title">KSA WEEKLY 제26호</span><span class="lib-sum">매주 발행하는 1인가구 정책·생활 소식</span><span class="lib-go">열어 보기 ↗</span></span></a>
+      <a href="#" onclick="go(&#x27;pg-news-press&#x27;);return false;" class="lib-card lc-ksa" data-cat="ksa"><span class="lib-ic" aria-hidden="true">📘</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">협회 발간물</span><span class="lib-meta">1인가구협회 · 2026.11</span></span><span class="lib-title">2026년 정책 의견서 모음</span><span class="lib-sum">국토교통부·국회·국민참여입법센터에 낸 의견서 원문</span><span class="lib-go">보기 →</span></span></a>
+      <a href="#" onclick="go(&#x27;pg-lib-bizplan&#x27;);return false;" class="lib-card lc-ksa" data-cat="ksa"><span class="lib-ic" aria-hidden="true">📘</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">협회 발간물</span><span class="lib-meta">1인가구협회 · 2025.05</span></span><span class="lib-title">2025 창립 사업계획서</span><span class="lib-sum">협회 설립 취지와 사업 계획</span><span class="lib-go">보기 →</span></span></a>
+      <a href="#" onclick="go(&#x27;pg-lib-housing&#x27;);return false;" class="lib-card lc-ksa" data-cat="ksa"><span class="lib-ic" aria-hidden="true">📘</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">협회 발간물</span><span class="lib-meta">1인가구협회 · 발간 준비 중</span></span><span class="lib-title">1인가구 주거 안정 정책 제언서</span><span class="lib-sum">주거 안정 제도 개선 방향 요약</span><span class="lib-go">보기 →</span></span></a>
+      <a href="#" onclick="go(&#x27;pg-lib-finance&#x27;);return false;" class="lib-card lc-ksa" data-cat="ksa"><span class="lib-ic" aria-hidden="true">📘</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">협회 발간물</span><span class="lib-meta">1인가구협회 · 발간 준비 중</span></span><span class="lib-title">1인가구 금융소외 개선 방안</span><span class="lib-sum">금융 접근성 개선 방향 요약</span><span class="lib-go">보기 →</span></span></a>
+      <a href="#" onclick="go(&#x27;pg-news-video&#x27;);return false;" class="lib-card lc-seminar" data-cat="seminar"><span class="lib-ic" aria-hidden="true">🎤</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">세미나 자료</span><span class="lib-meta">1인가구협회 미디어 아카이브 · 2026</span></span><span class="lib-title">2026 세미나 영상·쇼츠 모음</span><span class="lib-sum">1~11월 세미나 현장 영상과 강연 쇼츠</span><span class="lib-go">보기 →</span></span></a>
+      <a href="#" onclick="go(&#x27;pg-seminar-schedule&#x27;);return false;" class="lib-card lc-seminar" data-cat="seminar"><span class="lib-ic" aria-hidden="true">🎤</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">세미나 자료</span><span class="lib-meta">1인가구협회 · 2026</span></span><span class="lib-title">2026 세미나 일정·강연 주제</span><span class="lib-sum">회차별 주제·강연자·장소 정리</span><span class="lib-go">보기 →</span></span></a>
+      <a href="#" onclick="ksaOpenNotice(&#x27;forum-2026-result&#x27;);return false;" class="lib-card lc-seminar" data-cat="seminar"><span class="lib-ic" aria-hidden="true">🎤</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">세미나 자료</span><span class="lib-meta">1인가구협회 · 2026.12</span></span><span class="lib-title">2026 1인가구 정책포럼 결과</span><span class="lib-sum">발제 3편 요약과 현장 사진</span><span class="lib-go">보기 →</span></span></a>
+      <a href="https://korea.kr/briefing/policyBriefingView.do?newsId=156772432" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">국가데이터처 · 2026.07</span></span><span class="lib-title">2025년 인구주택총조사 결과(등록센서스 방식)</span><span class="lib-sum">1인가구 824만, 일반가구의 36.6%로 역대 최대, 서울 40.5%</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156789623" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">국토교통부 · 2026.11</span></span><span class="lib-title">2025년도 주거실태조사 결과</span><span class="lib-sum">전국 6만 1천 가구 주거 실태 조사 결과</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://mods.go.kr/board.es?mid=a10301030300&amp;bid=211&amp;act=view&amp;list_no=445516" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">국가데이터처 · 2026.06</span></span><span class="lib-title">2025년 하반기 지역별고용조사 — 맞벌이·1인가구 취업 현황</span><span class="lib-sum">1인가구 취업 현황</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://mods.go.kr/board.es?mid=a10301060500&amp;bid=10820&amp;act=view&amp;list_no=442130" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">국가데이터처 · 2025.12</span></span><span class="lib-title">2025 통계로 보는 1인가구</span><span class="lib-sum">1인가구 규모·소득·주거·건강을 한눈에</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://mods.go.kr/board.es?mid=a10301060500&amp;bid=10820&amp;act=view&amp;list_no=434103" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">국가데이터처 · 2024.12</span></span><span class="lib-title">2024 통계로 보는 1인가구</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://mods.go.kr/board.es?mid=a80301010500&amp;bid=12000&amp;act=view&amp;list_no=442501" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">강원지방데이터청 · 2025.12</span></span><span class="lib-title">데이터로 보는 강원 생애단계별 1인가구 현황</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://mods.go.kr/board.es?mid=a60301010500&amp;bid=11802&amp;act=view&amp;list_no=437778" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">동남지방데이터청 · 2025.07</span></span><span class="lib-title">동남권 1인가구의 생애단계별 현황 및 특성</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://mods.go.kr/board.es?mid=a50301010600&amp;bid=5148&amp;act=view&amp;list_no=436744" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">호남지방데이터청 · 2025.05</span></span><span class="lib-title">[기획보도] 호남·제주지역 1인 가구 변화상</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://kostat.go.kr/board.es?mid=a10301010000&amp;bid=10820&amp;act=view&amp;list_no=428414" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">통계청 · 2024.01</span></span><span class="lib-title">2023 인구주택총조사 — 1인가구 현황</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://1in.seoul.go.kr/front/board/boardContentsListPage.do?board_id=2" target="_blank" rel="noopener" class="lib-card lc-survey" data-cat="survey"><span class="lib-ic" aria-hidden="true">📊</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">실태조사·통계</span><span class="lib-meta">서울 1인가구 포털(서울시) · 2023</span></span><span class="lib-title">서울시 1인가구 생활실태 조사</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.kihasa.re.kr/publish/report/research/view?seq=73768" target="_blank" rel="noopener" class="lib-card lc-policy" data-cat="policy"><span class="lib-ic" aria-hidden="true">📑</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">정책·연구</span><span class="lib-meta">한국보건사회연구원 · 2025</span></span><span class="lib-title">생애주기별 사회적 고립 및 외로움 실태와 정책 과제</span><span class="lib-sum">청년~노년 고립·외로움 실태를 분석하고 5대 정책전략을 제시</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156655310" target="_blank" rel="noopener" class="lib-card lc-policy" data-cat="policy"><span class="lib-ic" aria-hidden="true">📑</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">정책·연구</span><span class="lib-meta">보건복지부 · 2024.10</span></span><span class="lib-title">2024년 고독사 사망자 실태조사 결과</span><span class="lib-sum">2023년 고독사 3661명, 남성 84.1%, 50·60대 비중 높음</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://mediahub.seoul.go.kr/archives/2012527" target="_blank" rel="noopener" class="lib-card lc-policy" data-cat="policy"><span class="lib-ic" aria-hidden="true">📑</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">정책·연구</span><span class="lib-meta">서울특별시 · 2024.10</span></span><span class="lib-title">&#x27;외로움 없는 서울&#x27; 종합대책</span><span class="lib-sum">외로움·고립은둔 대응 3대 전략·7대 과제, &#x27;외로움안녕120&#x27; 도입</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://news.seoul.go.kr/welfare/archives/577951" target="_blank" rel="noopener" class="lib-card lc-policy" data-cat="policy"><span class="lib-ic" aria-hidden="true">📑</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">정책·연구</span><span class="lib-meta">서울특별시 · 2026.03</span></span><span class="lib-title">서울시 1인가구 지원 중장기 종합계획(2027~2031) 수립 착수</span><span class="lib-sum">2026년 31개 사업 운영, 소가구 중심 5개년 계획 수립 추진</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://repository.kihasa.re.kr/bitstream/201002/41183/6/%EB%B3%B4%EA%B1%B4%EC%82%AC%ED%9A%8C%EC%97%B0%EA%B5%AC.2022.V042.N04_09.pdf" target="_blank" rel="noopener" class="lib-card lc-policy" data-cat="policy"><span class="lib-ic" aria-hidden="true">📑</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">정책·연구</span><span class="lib-meta">한국보건사회연구원(보건사회연구) · 2022</span></span><span class="lib-title">1인가구의 외로움·사회적 고립 및 정신건강 연구</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.cao.go.jp/kodoku_koritsu/torikumi/zenkokuchousa/r7.html" target="_blank" rel="noopener" class="lib-card lc-jp" data-cat="jp"><span class="lib-ic" aria-hidden="true">🗾</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">일본</span><span class="lib-meta">일본 내각부 고독·고립대책추진실 · 2026.04</span></span><span class="lib-title">고독·고립 실태 파악 전국조사(2025년)</span><span class="lib-sum">16세 이상 1만 1873명 응답, 약 40%가 고독감이 있다고 답함</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.ipss.go.jp/pp-ajsetai/j/HPRJ2024/t-page.asp" target="_blank" rel="noopener" class="lib-card lc-jp" data-cat="jp"><span class="lib-ic" aria-hidden="true">🗾</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">일본</span><span class="lib-meta">일본 국립사회보장·인구문제연구소 · 2024.04</span></span><span class="lib-title">일본 가구 수 장래추계(전국추계, 2024년 추계)</span><span class="lib-sum">2020~2050년 단독가구 등 가족유형별 가구 수를 추계</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.mhlw.go.jp/toukei/saikin/hw/k-tyosa/k-tyosa25/index.html" target="_blank" rel="noopener" class="lib-card lc-jp" data-cat="jp"><span class="lib-ic" aria-hidden="true">🗾</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">일본</span><span class="lib-meta">일본 후생노동성 · 2026.07</span></span><span class="lib-title">2025년 국민생활기초조사 개황</span><span class="lib-sum">단독가구 1947만 7천 가구로 전체의 35.4%, 가구유형 중 최다</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.stat.go.jp/data/kokusei/2025/kekka.html" target="_blank" rel="noopener" class="lib-card lc-jp" data-cat="jp"><span class="lib-ic" aria-hidden="true">🗾</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">일본</span><span class="lib-meta">일본 총무성 통계국 · 2026.09</span></span><span class="lib-title">2025년 국세조사 결과(인구 등 기본집계)</span><span class="lib-sum">일반가구 5718만 가구, 가구당 인원 2.10명으로 계속 감소</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www8.cao.go.jp/kourei/whitepaper/index-w.html" target="_blank" rel="noopener" class="lib-card lc-jp" data-cat="jp"><span class="lib-ic" aria-hidden="true">🗾</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">일본</span><span class="lib-meta">일본 내각부 · 2026</span></span><span class="lib-title">2026년판 고령사회백서</span><span class="lib-sum">65세 이상 1인 거주자 추이와 고독사 관련 통계를 수록</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Household_composition_statistics" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">EU</span><span class="lib-meta">유럽연합 통계청(Eurostat) · 2026.05</span></span><span class="lib-title">EU 가구 구성 통계</span><span class="lib-sum">2025년 EU 무자녀 1인 성인 가구 7610만, 10년간 19.2% 증가</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://joint-research-centre.ec.europa.eu/projects-and-activities/survey-methods-and-analysis-centre/loneliness_en" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">EU</span><span class="lib-meta">EU 집행위원회 공동연구센터(JRC) · 2022</span></span><span class="lib-title">EU 외로움 모니터링 프로젝트(EU 외로움 조사)</span><span class="lib-sum">2022년 첫 EU 전역 외로움 조사와 정책브리프·연구서를 제공</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">영국</span><span class="lib-meta">영국 통계청(ONS) · 2026.04</span></span><span class="lib-title">영국의 가족과 가구: 2025</span><span class="lib-sum">약 860만 명이 혼자 살며 1인가구가 전체 가구의 29.5%</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.gov.uk/government/statistics/community-and-engagement-survey-202526-loneliness" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">영국</span><span class="lib-meta">영국 문화미디어체육부(DCMS)·주택지역사회부(MHCLG) · 2026.07</span></span><span class="lib-title">지역사회·참여 조사 2025/26: 외로움</span><span class="lib-sum">16세 이상 7%가 자주 또는 항상 외롭다고 답함, 전년과 비슷</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/06/PD26_N041_12.html" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">독일</span><span class="lib-meta">독일 연방통계청(Destatis) · 2026.06</span></span><span class="lib-title">독일인 1730만 명이 혼자 산다</span><span class="lib-sum">2025년 인구의 20.9%가 1인 거주, 85세 이상은 55.8%</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.insee.fr/fr/statistiques/8613956" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">프랑스</span><span class="lib-meta">프랑스 국립통계경제연구소(INSEE) · 2025.09</span></span><span class="lib-title">2022년 가구와 가족 및 장기 시계열(인구조사)</span><span class="lib-sum">인구조사 기반 1인가구 포함 가구·가족 유형별 상세 통계표</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.scb.se/hitta-statistik/sverige-i-siffror/manniskorna-i-sverige/hushall-i-sverige/" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">스웨덴</span><span class="lib-meta">스웨덴 통계청(SCB) · 2026.03</span></span><span class="lib-title">숫자로 보는 스웨덴의 가구</span><span class="lib-sum">무자녀 1인가구 약 210만, 전체 가구의 약 42%</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.ssb.no/befolkning/barn-familier-og-husholdninger/statistikk/familier-og-husholdninger" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">노르웨이</span><span class="lib-meta">노르웨이 통계청(SSB) · 2026.09</span></span><span class="lib-title">가족과 가구 통계</span><span class="lib-sum">2026년 1인가구 110만 3955가구로 전년보다 증가</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://stat.fi/en/publication/cmg588l0bq4h007w0ctk8hsdq" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">핀란드</span><span class="lib-meta">핀란드 통계청(Statistics Finland) · 2026.05</span></span><span class="lib-title">2025년 가구 수 증가세 더 둔화</span><span class="lib-sum">2025년 1인 거주 증가세 둔화, 청년 1인 거주가 가장 많이 감소</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.cao.go.jp/kodoku_koritsu/" target="_blank" rel="noopener" class="lib-card lc-jp" data-cat="jp"><span class="lib-ic" aria-hidden="true">🗾</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">일본</span><span class="lib-meta">일본 내각부 · 2024</span></span><span class="lib-title">일본 고독·고립 대책 (2023 추진법·2024 중점계획)</span><span class="lib-sum">고독·고립대책추진법과 중점계획 안내</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+      <a href="https://www.gov.uk/government/publications/social-connection-framework/social-connection-framework" target="_blank" rel="noopener" class="lib-card lc-eu" data-cat="eu"><span class="lib-ic" aria-hidden="true">🌍</span><span class="lib-body"><span class="lib-top"><span class="lib-cat">영국</span><span class="lib-meta">영국 정부(GOV.UK) · 2025</span></span><span class="lib-title">영국 외로움 대응 정책 (Social Connection Framework)</span><span class="lib-sum">사회적 연결 강화를 위한 정부 프레임워크</span><span class="lib-go">원문 바로가기 ↗</span></span></a>
+    </div>
+    <p class="lib-foot">외부 기관 자료는 해당 기관 누리집으로 연결됩니다. 일본·유럽 자료는 매월 새 발표를 확인해 갱신합니다(최근 확인 2026.12.15).</p>
   </div>
 </section>
 </main>
@@ -3253,6 +3260,9 @@ document.querySelectorAll('#pg-research-library .lib-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#pg-research-library .lib-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+    var c = btn.getAttribute('data-cat');
+    document.querySelectorAll('#libGrid .lib-card').forEach(function(a){ a.style.display = (c==='all' || a.getAttribute('data-cat')===c) ? '' : 'none'; });
+    var n = document.getElementById('libIntlNote'); if (n) n.hidden = !(c==='jp' || c==='eu');
   });
 });
 
