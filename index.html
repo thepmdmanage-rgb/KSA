@@ -756,6 +756,14 @@ p, li, dd, dt, td, th, blockquote, .ss, .ni-title, .nr-title, .plt, .notice-box,
 .press-fold .press-list-item[hidden] { display: none; }
 .press-fold .pct { display: inline-block; font-size: 13px; font-weight: 700; color: var(--teal); margin-right: 8px; white-space: nowrap; }
 .pf-head { margin: 22px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--muted); }
+.press-fold .press-list-item{padding:15px 0;}
+.press-fold .pls{font-size:14px;font-weight:600;color:var(--muted);}
+.press-fold .plt{font-size:16px;font-weight:500;color:var(--navy);line-height:1.6;}
+.press-fold .press-list-item:hover .plt{color:var(--teal);}
+.press-fold .pld{font-size:14px;color:var(--muted-light);font-variant-numeric:tabular-nums;}
+.press-fold .pct{font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-pale);padding:2px 8px;border-radius:3px;margin-right:8px;vertical-align:1px;}
+.pf-month > summary{font-size:16px;font-weight:600;}
+.pf-head{font-size:14px;letter-spacing:0;font-weight:600;}
 
 /* ════ 영상 모음 (2026-11-25) ════ */
 .vb-lead { font-size: 15px; color: var(--muted); margin: 0 0 22px; line-height: 1.7; }
@@ -1803,15 +1811,20 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
 </section>
 <section style="background:var(--cream);">
   <div class="w">
-    <div class="sl reveal">1인가구 NEWS</div>
+    <div class="sl reveal">NEWS CLIPPING</div>
     <h2 class="st reveal reveal-d1">1인가구 관련 주요 뉴스</h2>
     <div class="dg reveal reveal-d1"></div>
     <p class="reveal reveal-d1" style="text-align:left;margin:0 0 32px;color:var(--muted);line-height:1.8;">협회가 주목하는 1인가구 의제 — 주거·고립·고독·연결·제도 — 와 생활 속 혜택·지원, 포럼·세미나 소식을 정부·언론 보도에서 선별해 연결합니다. 분야를 고르면 해당 기사만 모아 볼 수 있고, 제목을 누르면 기사로 이동합니다.</p>
     <div class="press-fold" data-fold="5" data-filter="1">
+    <button class="press-list-item" data-cat="ksa forum house iso" onclick="window.open('http://www.dailypop.kr/news/articleView.html?idxno=105824','_blank','noopener')"><span class="pls">데일리팝</span><span class="plt">&quot;국가는 당신의 월세를 모른다&quot;…가려진 주거비·고립, 1인가구 정책 다시 짜야 (2026 1인가구 정책포럼)</span><span class="pld">2026.12.15</span></button>
+    <button class="press-list-item" data-cat="house policy" onclick="window.open('https://newspim.com/news/view/20261215000465','_blank','noopener')"><span class="pls">뉴스핌</span><span class="plt">&quot;소득은 절반도 안 되는데&quot;…1인가구 주거비, 전체 평균 90% 육박</span><span class="pld">2026.12.15</span></button>
+    <button class="press-list-item" data-cat="policy" onclick="window.open('https://www.fnnews.com/news/202612151201122694','_blank','noopener')"><span class="pls">파이낸셜뉴스</span><span class="plt">1인 가구 824만 시대…5명 중 1명은 70세 이상 (2026 통계로 보는 1인가구)</span><span class="pld">2026.12.15</span></button>
+    <button class="press-list-item" data-cat="policy house" onclick="window.open('https://www.hankyung.com/article/2026121508647','_blank','noopener')"><span class="pls">한국경제</span><span class="plt">&#x27;나 혼자 산다&#x27; 역대급 늘었다는데…재산 들여다보니 &#x27;씁쓸&#x27;</span><span class="pld">2026.12.15</span></button>
     <button class="press-list-item" data-cat="ksa forum house iso" onclick="window.open('http://www.dailypop.kr/news/articleView.html?idxno=105595','_blank','noopener')"><span class="pls">데일리팝</span><span class="plt">1인가구 주거비·사회적 고립 해법 찾는다…11일 국회서 '2026 1인가구 정책포럼' 개최</span><span class="pld">2026.12.10</span></button>
     <button class="press-list-item" data-cat="house policy" onclick="window.open('https://dailypop.kr/news/articleView.html?idxno=105388','_blank','noopener')"><span class="pls">데일리팝</span><span class="plt">청년 1인가구 월세지원 문턱 낮아진다…내년 월소득 274만원까지</span><span class="pld">2026.12.07</span></button>
     <button class="press-list-item" data-cat="support house" onclick="window.open('https://fnnews.com/news/202612070911120586','_blank','noopener')"><span class="pls">파이낸셜뉴스</span><span class="plt">LH, 홀로서기 청년 800명에 입주지원금 20만원 지급</span><span class="pld">2026.12.07</span></button>
     <button class="press-list-item" data-cat="iso" onclick="window.open('https://kyongbuk.co.kr/news/articleView.html?idxno=4093190','_blank','noopener')"><span class="pls">경북일보</span><span class="plt">구미시, 경북도 고독사·사회적 고립 예방 성과대회 대상</span><span class="pld">2026.12.06</span></button>
+    <button class="press-list-item" data-cat="support conn" onclick="window.open('https://www.1conomynews.co.kr/news/articleView.html?idxno=51831','_blank','noopener')"><span class="pls">1코노미뉴스</span><span class="plt">1인 가구 지원사업, 올해 어땠나…일상 지원·사회적 관계망 회복 확대</span><span class="pld">2026.12.04</span></button>
     <button class="press-list-item" data-cat="forum conn" onclick="window.open('https://www.asiatoday.co.kr/kn/view.php?key=20261204010001733','_blank','noopener')"><span class="pls">아시아투데이</span><span class="plt">수원시, 12일 1인 가구 정책박람회 &#x27;1인 가구의 발견&#x27; 개최</span><span class="pld">2026.12.04</span></button>
     <button class="press-list-item" data-cat="house policy" onclick="window.open('https://www.korea.kr/news/policyNewsView.do?newsId=148977011','_blank','noopener')"><span class="pls">정책브리핑</span><span class="plt">공공이 기존 아파트 매입해 장기임대…시세보다 저렴·최대 20년 거주</span><span class="pld">2026.12.02</span></button>
     <button class="press-list-item" data-cat="house policy" onclick="window.open('https://www.korea.kr/news/policyNewsView.do?newsId=148976893','_blank','noopener')"><span class="pls">정책브리핑</span><span class="plt">은퇴자마을, 비수도권에 30만㎡ 이상 조성…만 55세부터 입주</span><span class="pld">2026.12.01</span></button>
