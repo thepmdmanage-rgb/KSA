@@ -742,6 +742,11 @@ p, li, dd, dt, td, th, blockquote, .ss, .ni-title, .nr-title, .plt, .notice-box,
 .mk-list li::before { content: none; }
 .don-benefits li { padding-left: 1.3em; text-indent: -1.3em; }
 
+/* ════ 뉴스레터 안내문·최신호 카드 휴대폰 폭 대응 (2026-12-23) ════ */
+.nl-lead { word-break: keep-all; text-wrap: balance; }
+.nl-latest { grid-template-columns: 210px minmax(0, 1fr); }
+@media (max-width: 640px) { .nl-latest { grid-template-columns: minmax(0, 1fr); } .nl-latest > div:first-child { padding: 24px 18px !important; } .nl-latest > div:last-child { padding: 24px 20px !important; } }
+
 /* ════ 뉴스·보도 목록 월별 접기 (2026-10-19) ════ */
 .press-fold { --pls-w: 7.6em; }
 .press-fold[data-short] { --pls-w: 4.6em; }
@@ -1771,9 +1776,9 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
     <div class="sl reveal">KSA WEEKLY</div>
     <h2 class="st reveal reveal-d1">주간 뉴스레터</h2>
     <div class="dg reveal reveal-d1"></div>
-    <p class="reveal reveal-d1" style="text-align:center;max-width:960px;margin:0 auto 36px;color:var(--muted);line-height:1.8;white-space:nowrap;">매주 월요일, 1인가구를 위한 한 주의 정책·생활 소식을 정리해 회원님께 이메일로 보내드립니다.</p>
+    <p class="reveal reveal-d1 nl-lead" style="text-align:center;max-width:960px;margin:0 auto 36px;color:var(--muted);line-height:1.8;">매주 월요일, 1인가구를 위한 한 주의 정책·생활 소식을 정리해 회원님께 이메일로 보내드립니다.</p>
 
-    <div class="reveal reveal-d2" style="background:var(--navy);border-radius:18px;overflow:hidden;color:#fff;display:grid;grid-template-columns:210px 1fr;box-shadow:0 14px 40px rgba(0,0,0,.16);">
+    <div class="reveal reveal-d2 nl-latest" style="background:var(--navy);border-radius:18px;overflow:hidden;color:#fff;display:grid;box-shadow:0 14px 40px rgba(0,0,0,.16);">
       <div style="background:linear-gradient(160deg,#1a2744,#0d1626);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px;text-align:center;">
         <div style="font-size:14px;letter-spacing:2px;color:var(--gold);font-weight:700;">KSA WEEKLY</div>
         <div style="font-size:42px;font-weight:800;margin:6px 0;line-height:1;">제27호</div>
