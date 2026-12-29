@@ -832,6 +832,21 @@ p, li, dd, dt, td, th, blockquote, .ss, .ni-title, .nr-title, .plt, .notice-box,
 .vcard .vn:has(+ .vs), .vcard .vs { -webkit-line-clamp: 1; }
 /* 11-27 사무국장: 세미나 탭은 현장 클립(월별)과 안내·홍보를 두 갈래로 — 안내·홍보 줄은 맨 뒤, 위에 구분선 */
 .vb-grp.vb-promo { margin-top: 36px; padding-top: 28px; border-top: 2px solid var(--line, #e5e7eb); }
+/* 정책포럼 페이지 */
+.fm-info { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px 16px; margin: 0 0 36px; font-size: 16px; line-height: 1.7; }
+.fm-info dt { color: var(--teal); font-weight: 700; white-space: nowrap; }
+.fm-info dd { margin: 0; color: var(--text); word-break: keep-all; }
+.fm-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 44px 32px; }
+.fm-item .vt { aspect-ratio: 16 / 9; border: 1px solid var(--border-light); }
+.fm-item .vp { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgba(10,16,30,.78); border: 2px solid rgba(255,255,255,.85); font-size: 16px; opacity: 1; }
+.fm-item .fm-len { position: absolute; right: 10px; bottom: 10px; background: rgba(10,16,30,.8); color: #fff; font-size: 14px; line-height: 1; padding: 5px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.fm-k { display: block; margin: 16px 0 4px; font-size: 14px; font-weight: 700; color: var(--teal); }
+.fm-item h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.45; font-weight: 700; color: var(--navy); word-break: keep-all; text-wrap: balance; }
+.fm-who { margin: 0 0 10px; font-size: 16px; color: var(--muted); word-break: keep-all; }
+.fm-sum { margin: 0; font-size: 16px; line-height: 1.75; color: var(--text); word-break: keep-all; }
+.fm-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.fm-src { margin: 36px 0 0; font-size: 14px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+@media (max-width: 700px) { .fm-item .vp { width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: 13px; } .fm-grid { grid-template-columns: minmax(0,1fr); gap: 36px; } .fm-info { gap: 4px 12px; } .fm-news .press-list-item { flex-wrap: wrap; gap: 4px 12px; } .fm-news .plt { flex: 1 1 100%; order: 3; } }
 .vb-empty { padding: 40px 0; color: var(--muted); text-align: center; }
 #ksaVid .vm-box.short { width: min(400px, 100%, calc((100dvh - 150px) * 9 / 16)); }
 #ksaVid .vm-box.short .vm-frame { aspect-ratio: 9 / 16; }
@@ -1072,6 +1087,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
         <div class="dd">
           <button onclick="go('pg-programs-research')">정책 연구·제도 개선</button>
           <button onclick="go('pg-seminar-schedule')">교육·세미나</button>
+          <button onclick="go('pg-forum')">정책포럼</button>
           <button onclick="go('pg-programs-local')">지자체 협력 사업</button>
         </div>
       </div>
@@ -1143,6 +1159,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
     <div class="mob-sub">
       <button onclick="go('pg-programs-research');closeDrawer()">정책 연구·제도 개선</button>
       <button onclick="go('pg-seminar-schedule');closeDrawer()">교육·세미나</button>
+      <button onclick="go('pg-forum');closeDrawer()">정책포럼</button>
       <button onclick="go('pg-programs-local');closeDrawer()">지자체 협력 사업</button>
     </div>
   </div>
@@ -2014,7 +2031,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
     <div class="sl reveal">MEDIA ARCHIVE</div>
     <h2 class="st reveal reveal-d1">세미나·포럼·캠페인 영상</h2>
     <div class="dg reveal reveal-d1"></div>
-    <p class="vb-lead">썸네일을 누르면 이 화면에서 바로 재생됩니다. 새 영상은 <button type="button" onclick="window.open('https://www.youtube.com/@1인가구협회','_blank','noopener')">유튜브 채널 ↗</button>에 먼저 올라옵니다.</p>
+    <p class="vb-lead">썸네일을 누르면 이 화면에서 바로 재생됩니다. 새 영상은 <button type="button" onclick="window.open('https://www.youtube.com/@1인가구협회','_blank','noopener')">유튜브 채널 ↗</button>에 먼저 올라옵니다.<br>정책포럼 발제·토론 영상은 <button type="button" onclick="go('pg-forum')">정책포럼 페이지 →</button>에 모았습니다.</p>
     <div class="vb-filters vb-line">
       <div class="vb-tabs" id="vbTopic" role="tablist" aria-label="영상 주제"></div>
       <div class="vb-row vb-kind" id="vbKind" role="group" aria-label="종류"></div>
@@ -2560,6 +2577,90 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
 </div><!-- /pg-seminar-schedule -->
 
 
+<!-- ==================== pg-forum : 새 포럼은 fm-year 묶음을 맨 위에 더한다 ==================== -->
+<div class="page" id="pg-forum">
+<div class="page-banner">
+  <div class="w">
+    <nav class="breadcrumb" aria-label="경로"><button onclick="go('pg-home')">홈</button><span>›</span><span>주요 사업</span><span>›</span><span style="color:rgba(255,255,255,.85);">정책포럼</span></nav>
+    <h1>정책포럼</h1>
+    <p class="pg-desc">1인가구 정책을 함께 논의한 포럼의 발제와 토론을 영상으로 볼 수 있습니다.</p>
+    <div class="gold-line"></div>
+  </div>
+</div>
+<main>
+<div class="fm-year" id="forum-2026">
+<section style="background:var(--white);">
+  <div class="w">
+    <div class="sl reveal">2026 POLICY FORUM</div>
+    <h2 class="st reveal reveal-d1">2026 1인가구 정책포럼<br>「주거와 고립, 느슨한 연대로」</h2>
+    <div class="dg reveal reveal-d1" style="margin-bottom:28px;"></div>
+    <dl class="fm-info">
+      <dt>일시</dt><dd>2026년 12월 11일(금) 14:00~16:00</dd>
+      <dt>장소</dt><dd>국회의원회관 제1세미나실</dd>
+      <dt>공동주최</dt><dd><span style="display:inline-block;">사회민주당 원내대표 한창민 의원실 ·</span> <span style="display:inline-block;">1인가구협회</span></dd>
+    </dl>
+    <div class="fm-grid">
+      <article class="fm-item">
+        <button type="button" class="vcard" data-vid="96oyUe5fM6Y" data-s="2026 1인가구 정책포럼" data-t="발제 1 · 국가는 당신의 월세를 모른다" data-u="김대호 2분뉴스 기자" aria-label="발제 1 국가는 당신의 월세를 모른다 — 김대호 2분뉴스 기자 영상 재생">
+          <span class="vt"><img loading="lazy" alt="" src="forum-2026-video-1.jpg"><span class="vp">▶</span><span class="fm-len">11:08</span></span>
+        </button>
+        <span class="fm-k">발제 1</span>
+        <h3>국가는 당신의 월세를 모른다</h3>
+        <p class="fm-who">김대호 2분뉴스 기자</p>
+        <p class="fm-sum">1인가구가 실제로 감당하는 주거비는 월세에 관리비·공과금까지 더한 금액입니다. 월세 부담 통계에 관리비를 함께 반영하자고 제안합니다.</p>
+      </article>
+      <article class="fm-item">
+        <button type="button" class="vcard" data-vid="aNsSxrbkH6E" data-s="2026 1인가구 정책포럼" data-t="발제 2 · 혼자 사는 삶은 고립으로 이어지는가?" data-u="김성아 한국보건사회연구원 연구위원" aria-label="발제 2 혼자 사는 삶은 고립으로 이어지는가? — 김성아 한국보건사회연구원 연구위원 영상 재생">
+          <span class="vt"><img loading="lazy" alt="" src="forum-2026-video-2.jpg"><span class="vp">▶</span><span class="fm-len">19:29</span></span>
+        </button>
+        <span class="fm-k">발제 2</span>
+        <h3>혼자 사는 삶은 고립으로 이어지는가?</h3>
+        <p class="fm-who">김성아 한국보건사회연구원 연구위원</p>
+        <p class="fm-sum">1인가구의 92.6%는 고립 상태가 아니었습니다. 관계의 결핍이 쌓이는 생애 단계와 경로를 짚고, 중년 1인가구 등 주목할 집단을 이야기합니다.</p>
+      </article>
+      <article class="fm-item">
+        <button type="button" class="vcard" data-vid="2uGFO4cuwxk" data-s="2026 1인가구 정책포럼" data-t="발제 3 · 느슨한 관계망의 재구성" data-u="박우철 덕성여자대학교 교수" aria-label="발제 3 느슨한 관계망의 재구성 — 박우철 덕성여자대학교 교수 영상 재생">
+          <span class="vt"><img loading="lazy" alt="" src="forum-2026-video-3.jpg"><span class="vp">▶</span><span class="fm-len">19:55</span></span>
+        </button>
+        <span class="fm-k">발제 3</span>
+        <h3>느슨한 관계망의 재구성</h3>
+        <p class="fm-who">박우철 덕성여자대학교 교수</p>
+        <p class="fm-sum">권익을 함께 지키는 「느슨한 연대」와 관계 자체가 목적인 「느슨한 유대」는 서로를 키웁니다. 1인가구지원센터가 넓혀야 할 역할을 제안합니다.</p>
+      </article>
+      <article class="fm-item">
+        <button type="button" class="vcard" data-vid="S69a9v8fCY8" data-s="2026 1인가구 정책포럼" data-t="토론 · 질의 · 청년 이후의 월세부터 느슨한 관계까지" data-u="진행 정단비 데일리팝 대표기자" aria-label="토론 · 질의 청년 이후의 월세부터 느슨한 관계까지 — 진행 정단비 데일리팝 대표기자 영상 재생">
+          <span class="vt"><img loading="lazy" alt="" src="forum-2026-video-4.jpg"><span class="vp">▶</span><span class="fm-len">28:03</span></span>
+        </button>
+        <span class="fm-k">토론 · 질의</span>
+        <h3>청년 이후의 월세부터 느슨한 관계까지</h3>
+        <p class="fm-who">진행 정단비 데일리팝 대표기자</p>
+        <p class="fm-sum">주거비, 1인가구 정책의 방향, 지역에서 관계를 잇는 방법을 발제자 세 사람과 현장 참석자가 함께 이야기했습니다.</p>
+      </article>
+    </div>
+    <p class="fm-src">영상 출처: 국회 정책영상플랫폼 다시보기, 1인가구협회 촬영<br>영상의 배경 음악은 AI로 만들었습니다. 토론 영상의 일부 화면은 뒤쪽 물건을 지우는 편집을 했습니다.</p>
+  </div>
+</section>
+<section style="background:var(--cream);">
+  <div class="w">
+    <div class="sl reveal">NEWS</div>
+    <h2 class="st reveal reveal-d1">포럼 소식과 보도</h2>
+    <div class="dg reveal reveal-d1" style="margin-bottom:20px;"></div>
+    <div class="fm-news">
+      <button class="press-list-item" data-cat="ksa forum house iso" onclick="window.open('http://www.dailypop.kr/news/articleView.html?idxno=105824','_blank','noopener')"><span class="pls">데일리팝</span><span class="plt">&quot;국가는 당신의 월세를 모른다&quot;…가려진 주거비·고립, 1인가구 정책 다시 짜야</span><span class="pld">2026.12.15</span></button>
+      <button class="press-list-item" data-cat="ksa forum house iso" onclick="window.open('http://www.dailypop.kr/news/articleView.html?idxno=105595','_blank','noopener')"><span class="pls">데일리팝</span><span class="plt">1인가구 주거비·사회적 고립 해법 찾는다…11일 국회서 '2026 1인가구 정책포럼' 개최</span><span class="pld">2026.12.10</span></button>
+      <button class="press-list-item" data-cat="ksa forum house iso" onclick="window.open('https://www.connecticheon.com/ko-kr/articles/4052','_blank','noopener')"><span class="pls">커넥트이천</span><span class="plt">1인가구 포럼 ‘주거와 고립, 느슨한 연대로’ 12월 11일 국회서 개최</span><span class="pld">2026.11.26</span></button>
+    </div>
+    <div class="fm-act">
+      <button type="button" class="btn-teal-sm" onclick="ksaOpenNotice('forum-2026-result')">포럼 결과 공지 보기</button>
+      <button type="button" class="btn-outline-sm" onclick="go('pg-news-press')">뉴스·보도 전체 보기</button>
+    </div>
+  </div>
+</section>
+</div><!-- /forum-2026 -->
+</main>
+</div><!-- /pg-forum -->
+
+
 <!-- ==================== pg-research-library ==================== -->
 <div class="page" id="pg-research-library">
 <div class="page-banner">
@@ -3101,6 +3202,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
         <ul>
           <li><button onclick="go('pg-programs-research')">정책 연구</button></li>
           <li><button onclick="go('pg-seminar-schedule')">교육·세미나</button></li>
+          <li><button onclick="go('pg-forum')">정책포럼</button></li>
           <li><button onclick="go('pg-programs-local')">지자체 협력</button></li>
           <li><button onclick="go('pg-research-library')">자료실</button></li>
         </ul>
@@ -3141,7 +3243,7 @@ const ALL_PAGES = [
   'pg-news-notice','pg-news-press','pg-news-faq','pg-news-video',
   'pg-member-join','pg-member-support',
   'pg-programs-research','pg-programs-local',
-  'pg-seminar-schedule','pg-research-library',
+  'pg-seminar-schedule','pg-forum','pg-research-library',
   'pg-disclosure','pg-about-charter','pg-privacy','pg-terms',
   'pg-lib-bizplan','pg-lib-housing','pg-lib-forum1','pg-lib-seminar2','pg-lib-finance'
 ];
@@ -3662,6 +3764,9 @@ var VB_DATA = [
     var b = e.target.closest('.vcard'); if (!b) return;
     var v = VB_DATA[+b.getAttribute('data-i')];
     if (v.x) { window.open('https://www.youtube.com/watch?v=' + v.id, '_blank', 'noopener'); return; }
+    play(v, b);
+  });
+  function play(v, b){
     last = b;
     vbox.className = 'vm-box' + (v.k==='s' ? ' short' : '');
     fr.innerHTML = v.f
@@ -3670,6 +3775,10 @@ var VB_DATA = [
     cap.textContent = v.s + ' · ' + v.t + (v.u ? ' — ' + v.u : '');
     box.classList.add('on'); document.body.style.overflow = 'hidden';
     box.querySelector('.vm-close').focus();
+  }
+  /* 정책포럼 페이지(pg-forum) 카드도 같은 재생 창을 쓴다 */
+  document.querySelectorAll('#pg-forum .vcard[data-vid]').forEach(function(b){
+    b.addEventListener('click', function(){ play({id:b.getAttribute('data-vid'), k:'v', s:b.getAttribute('data-s'), t:b.getAttribute('data-t'), u:b.getAttribute('data-u')}, b); });
   });
   window.ksaVidClose = function(){ box.classList.remove('on'); fr.innerHTML = ''; document.body.style.overflow = ''; if (last && last.focus) last.focus(); };
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('on')) ksaVidClose(); });
