@@ -3478,12 +3478,21 @@ if (document.readyState !== 'loading') routeFromHash();
 <!-- ██ 1월 세미나 팝업 (2026-12-10 사무국장 지시 「다음주 월요일부터 1월 세미나 영상과 포스터, 모집 폼 띄워」). 12/14(월) 0시부터 1/21(목) 19시까지 표시. 왼쪽 포스터(스토리판), 오른쪽 쇼츠 4편(e4_v3). APPLY에 신청 링크를 넣으면 포스터·아래 줄이 신청 폼으로 연결되고, YT에 유튜브 ID를 넣으면 유튜브 퍼가기로 바뀜. 미리보기: ?sempop=1 ██ -->
 <div id="ksaSemPop" class="ksa-cpop" role="dialog" aria-modal="true" aria-label="1월 1인가구 세미나 안내" style="display:none;">
   <div class="ksa-cpop-box">
-    <button class="ksa-cpop-x" onclick="ksaCloseSemPop()" aria-label="닫기">&times;</button>
+    <div class="ksa-pop-hd"><b>1월 세미나 모집 중</b><button type="button" onclick="ksaCloseSemPop()" aria-label="세미나 안내 닫기">닫기 ✕</button></div>
     <div class="ksa-cpop-media">
       <div class="ksa-cpop-img" id="ksaSemPoster"><img src="seminar-2027-01-poster.jpg?v=2" alt="1월 1인가구 세미나 〈13월의 월급, 내가 챙긴다〉 — 연말정산·청년 지원금·비상금, 1월에 한 번에. 2027.1.21(목) 저녁 7시 서울청년센터 강서 · 무료 · 선착순 30명. 강사 요니나(유튜브 '요니나'). 공동주최 서울청년센터 강서 × 1인가구협회"></div>
       <div class="ksa-cpop-video" id="ksaSemVideoBox"><video id="ksaSemVideo" muted playsinline controls loop preload="none" poster="seminar-2027-01-shorts-04.jpg" aria-label="1월 세미나 홍보 쇼츠"><source src="seminar-2027-01-shorts-04.mp4" type="video/mp4"></video></div>
     </div>
     <div class="ksa-cpop-apply" id="ksaSemBar" style="cursor:default">1월 세미나 〈13월의 월급, 내가 챙긴다〉 · 1.21(목) 19시 · 서울청년센터 강서 · 무료 · 신청은 곧 열립니다</div>
+  </div>
+  <div class="ksa-cpop-box" id="ksaForumPop" role="group" aria-label="2026 1인가구 정책포럼 영상 바로보기">
+    <div class="ksa-pop-hd"><b>정책포럼 영상 바로보기</b><button type="button" onclick="ksaCloseForumPop()" aria-label="포럼 영상 바로보기 닫기">닫기 ✕</button></div>
+    <div class="fp-row">
+      <button type="button" class="fp-item" data-vid="96oyUe5fM6Y" data-s="2026 1인가구 정책포럼 · 발제 1" data-t="국가는 당신의 월세를 모른다" data-u="김대호 2분뉴스 기자" aria-label="발제 1 국가는 당신의 월세를 모른다 영상 바로 보기"><span class="fp-th"><img src="forum-2026-video-1.jpg" alt=""><i aria-hidden="true">▶</i></span><span class="fp-k">발제 1</span><span class="fp-n">김대호</span></button>
+      <button type="button" class="fp-item" data-vid="aNsSxrbkH6E" data-s="2026 1인가구 정책포럼 · 발제 2" data-t="혼자 사는 삶은 고립으로 이어지는가?" data-u="김성아 한국보건사회연구원 연구위원" aria-label="발제 2 혼자 사는 삶은 고립으로 이어지는가? 영상 바로 보기"><span class="fp-th"><img src="forum-2026-video-2.jpg" alt=""><i aria-hidden="true">▶</i></span><span class="fp-k">발제 2</span><span class="fp-n">김성아</span></button>
+      <button type="button" class="fp-item" data-vid="2uGFO4cuwxk" data-s="2026 1인가구 정책포럼 · 발제 3" data-t="느슨한 관계망의 재구성" data-u="박우철 덕성여자대학교 교수" aria-label="발제 3 느슨한 관계망의 재구성 영상 바로 보기"><span class="fp-th"><img src="forum-2026-video-3.jpg" alt=""><i aria-hidden="true">▶</i></span><span class="fp-k">발제 3</span><span class="fp-n">박우철</span></button>
+      <button type="button" class="fp-item" data-vid="S69a9v8fCY8" data-s="2026 1인가구 정책포럼 · 토론 · 질의" data-t="청년 이후의 월세부터 느슨한 관계까지" data-u="진행 정단비 데일리팝 대표기자" aria-label="토론 청년 이후의 월세부터 느슨한 관계까지 영상 바로 보기"><span class="fp-th"><img src="forum-2026-video-4.jpg" alt=""><i aria-hidden="true">▶</i></span><span class="fp-k">토론</span><span class="fp-n">질의응답</span></button>
+    </div>
   </div>
 </div>
 <style>
@@ -3498,6 +3507,29 @@ if (document.readyState !== 'loading') routeFromHash();
 #ksaSemPop a.ksa-cpop-apply:hover{background:#18978f;}
 #ksaSemPop .ksa-cpop-x{position:absolute;top:-46px;right:0;z-index:2;width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,255,255,.92);color:#1C2B49;font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 @media (max-width:560px){#ksaSemPop .ksa-cpop-apply{font-size:14px;padding:12px;}}
+/* 세미나 + 포럼영상 두 팝업: PC는 오른쪽에 위아래로, 휴대폰은 아래쪽에 모은다 */
+#ksaSemPop{--ph:min(560px,max(190px,calc(100dvh - 356px)),calc((100vw - 24px) / 1.125));flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;padding:84px max(20px,calc(50vw - 640px)) 12px;overflow:hidden;}
+#ksaSemPop .ksa-cpop-box{--ph:inherit;width:calc(var(--ph) * 1.125);margin:0;flex:0 0 auto;border-radius:14px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.45);}
+#ksaSemPop .ksa-cpop-media,#ksaSemPop .ksa-cpop-apply{border-radius:0;}
+.ksa-pop-hd{display:flex;align-items:center;justify-content:space-between;background:#0f1e33;color:#fff;padding:0 4px 0 14px;height:40px;font-size:15px;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;}
+.ksa-pop-hd b{font-weight:700;white-space:nowrap;}
+.ksa-pop-hd button{background:none;border:0;color:#fff;font:inherit;font-size:14px;height:40px;padding:0 10px;cursor:pointer;white-space:nowrap;}
+.ksa-pop-hd button:hover{color:#e6c564;}
+.fp-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 10px 9px;background:#fff;}
+.fp-item{display:block;min-width:0;background:none;border:0;padding:0;cursor:pointer;text-align:center;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.35;}
+.fp-th{position:relative;display:block;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#1a2e4a;margin-bottom:5px;}
+.fp-th img{position:absolute;width:213.4%;max-width:none;right:0;top:-18%;} /* 표지에서 사진 쪽만 보이게 */
+.fp-item:last-child .fp-th img{top:-62%;}
+.fp-th i{position:absolute;right:4px;bottom:4px;width:24px;height:24px;border-radius:50%;background:rgba(15,30,51,.82);border:1.5px solid #fff;color:#fff;font-style:normal;font-size:9px;line-height:21px;text-indent:2px;}
+.fp-item:hover .fp-th i,.fp-item:focus-visible .fp-th i{background:#c49a3c;}
+.fp-k{display:block;font-size:13px;font-weight:700;color:#1a6b58;}
+.fp-n{display:block;font-size:13px;color:#1a2e4a;white-space:nowrap;}
+@media (max-width:899px){#ksaSemPop{--ph:min(480px,max(150px,calc(100dvh - 366px)),calc((100vw - 24px) / 1.125));align-items:center;justify-content:flex-end;gap:8px;padding:80px 12px 10px;}}
+@media (max-width:359px){#ksaSemPop .ksa-cpop-apply{font-size:13px;padding:12px 4px;letter-spacing:-.03em;white-space:nowrap;}}
+@media (max-width:560px){#ksaSemPop{--ph:min(290px,max(150px,calc(100dvh - 322px)),calc((100vw - 24px) / 1.125));}.fp-row{gap:6px;padding:8px 8px 7px;}.ksa-pop-hd,.ksa-pop-hd button{height:36px;}}
+body:has(.ksa-vmodal.on) #ksaSemPop{visibility:hidden;}
+body:has(.ksa-vmodal.on) #ksaSemPop *{visibility:hidden;}
+body:has(#pg-forum.active) #ksaForumPop{display:none;}
 </style>
 <script>
 (function(){
@@ -3505,7 +3537,12 @@ if (document.readyState !== 'loading') routeFromHash();
   var YT_AT=new Date('2026-12-15T18:00:00+09:00'); var APPLY='https://docs.google.com/forms/d/e/1FAIpQLSdwjXTcUPZsxheKEUl0kk5e1dvapdTCHRcsRsmgq4bi_BIdtw/viewform?entry.1468485025=%ED%98%91%ED%9A%8C+%EB%B8%94%EB%A1%9C%EA%B7%B8%C2%B7%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80', YT=(new Date()>=YT_AT)?'mG18RUPRuCs':'';
   window.ksaSemApply=APPLY;
   var force=/[?&]sempop=1/.test(location.search), now=new Date();
-  window.ksaCloseSemPop=function(){var el=document.getElementById('ksaSemPop');if(!el)return;var v=document.getElementById('ksaSemVideo');if(v)v.pause();el.style.display='none';};
+  window.ksaCloseSemPop=function(){var el=document.getElementById('ksaSemPop');if(!el)return;var v=document.getElementById('ksaSemVideo');if(v)v.pause();
+    var vb=document.getElementById('ksaSemVideoBox');if(vb&&vb.querySelector('iframe'))vb.innerHTML=''; /* 닫으면 쇼츠도 멈춘다 */
+    el.querySelector('.ksa-cpop-box').style.display='none';};
+  window.ksaCloseForumPop=function(){var f=document.getElementById('ksaForumPop');if(f)f.style.display='none';};
+  /* 포럼 영상을 보는 동안 쇼츠는 잠시 멈춘다 */
+  window.ksaSemShorts=function(cmd){var f=document.querySelector('#ksaSemVideoBox iframe');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:cmd,args:[]}),'*');};
   function init(){
     // 공지 줄: 12/14 전에는 숨김
     document.querySelectorAll('[data-sem-from]').forEach(function(r){if(!force&&now<START)r.style.display='none';});
@@ -3516,13 +3553,13 @@ if (document.readyState !== 'loading') routeFromHash();
     if(!force&&(now<START||now>END)){el.parentNode.removeChild(el);return;}
     if(APPLY){
       var bar=document.getElementById('ksaSemBar'),a=document.createElement('a');a.href=APPLY;a.target='_blank';a.rel='noopener';a.className='ksa-cpop-apply';
-      a.textContent='📝 1월 세미나 신청하기 · 1.21(목) 19시 · 서울청년센터 강서 · 무료 · 선착순 30명 →';bar.parentNode.replaceChild(a,bar);
+      a.textContent='📝 1월 세미나 신청 · 무료 · 선착순 30명 →';bar.parentNode.replaceChild(a,bar);
       var pb=document.getElementById('ksaSemPoster'),pa=document.createElement('a');pa.href=APPLY;pa.target='_blank';pa.rel='noopener';pa.className='ksa-cpop-img';pa.setAttribute('aria-label','1월 세미나 신청 폼 열기 (새 창)');pa.innerHTML=pb.innerHTML;pb.parentNode.replaceChild(pa,pb);
     }
-    if(YT){document.getElementById('ksaSemVideoBox').innerHTML='<iframe src="https://www.youtube.com/embed/'+YT+'?autoplay=1&mute=1&loop=1&playlist='+YT+'&playsinline=1&rel=0" title="1월 세미나 홍보 쇼츠" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';}
+    if(YT){document.getElementById('ksaSemVideoBox').innerHTML='<iframe src="https://www.youtube.com/embed/'+YT+'?autoplay=1&mute=1&loop=1&playlist='+YT+'&playsinline=1&rel=0&enablejsapi=1" title="1월 세미나 홍보 쇼츠" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';}
     else{var v=document.getElementById('ksaSemVideo');var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}
     el.style.display='flex';
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&el.style.display!=='none')ksaCloseSemPop();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.querySelector('.ksa-vmodal.on')){ksaCloseSemPop();ksaCloseForumPop();}});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
@@ -3772,15 +3809,16 @@ var VB_DATA = [
     fr.innerHTML = v.f
       ? '<video src="'+v.f+'.mp4" poster="'+v.f+'.jpg" controls autoplay playsinline preload="metadata"></video>'
       : '<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0" title="'+esc(v.t)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    if (window.ksaSemShorts) ksaSemShorts('pauseVideo');
     cap.textContent = v.s + ' · ' + v.t + (v.u ? ' — ' + v.u : '');
     box.classList.add('on'); document.body.style.overflow = 'hidden';
     box.querySelector('.vm-close').focus();
   }
   /* 정책포럼 페이지(pg-forum) 카드도 같은 재생 창을 쓴다 */
-  document.querySelectorAll('#pg-forum .vcard[data-vid]').forEach(function(b){
+  document.querySelectorAll('#pg-forum .vcard[data-vid], #ksaForumPop [data-vid]').forEach(function(b){
     b.addEventListener('click', function(){ play({id:b.getAttribute('data-vid'), k:'v', s:b.getAttribute('data-s'), t:b.getAttribute('data-t'), u:b.getAttribute('data-u')}, b); });
   });
-  window.ksaVidClose = function(){ box.classList.remove('on'); fr.innerHTML = ''; document.body.style.overflow = ''; if (last && last.focus) last.focus(); };
+  window.ksaVidClose = function(){ box.classList.remove('on'); fr.innerHTML = ''; if (window.ksaSemShorts) ksaSemShorts('playVideo'); document.body.style.overflow = ''; if (last && last.focus) last.focus(); };
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('on')) ksaVidClose(); });
   render();
 })();
