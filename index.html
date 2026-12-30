@@ -3615,6 +3615,10 @@ if (document.readyState !== 'loading') routeFromHash();
 @media (min-width:900px) and (max-width:1179px){#ksaSemPop.in-frame{padding-right:max(88px,calc(50vw - 640px));}}
 @media (max-width:700px){#ksaSemPop.in-frame .fp-row{padding-right:62px;gap:5px;}#ksaSemPop.in-frame .fp-n{letter-spacing:-.05em;}}
 @media (min-width:360px) and (max-width:700px){#ksaSemPop.in-frame .fp-row{padding-right:78px;}}
+/* 12-30 사무국장: 화면을 내리면 팝업이 숨고, 맨 위로 올리면 다시 나온다 */
+#ksaSemPop{transition:opacity .2s,visibility .2s;}
+#ksaSemPop.scrolled,#ksaSemPop.scrolled *{visibility:hidden;pointer-events:none;}
+#ksaSemPop.scrolled{opacity:0;}
 body:has(.ksa-vmodal.on) #ksaSemPop{visibility:hidden;}
 body:has(.ksa-vmodal.on) #ksaSemPop *{visibility:hidden;}
 body:has(#pg-forum.active) #ksaForumPop{display:none;}
@@ -3630,7 +3634,7 @@ body:has(#pg-forum.active) #ksaForumPop{display:none;}
     el.querySelector('.ksa-cpop-box').style.display='none';};
   window.ksaCloseForumPop=function(){var f=document.getElementById('ksaForumPop');if(f)f.style.display='none';};
   /* 포럼 영상을 보는 동안 쇼츠는 잠시 멈춘다 */
-  window.ksaSemShorts=function(cmd){var f=document.querySelector('#ksaSemVideoBox iframe');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:cmd,args:[]}),'*');};
+  window.ksaSemShorts=function(cmd){if(cmd==='playVideo'&&document.querySelector('#ksaSemPop.scrolled'))return;var f=document.querySelector('#ksaSemVideoBox iframe');if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:cmd,args:[]}),'*');};
   function init(){
     // 공지 줄: 12/14 전에는 숨김
     document.querySelectorAll('[data-sem-from]').forEach(function(r){if(!force&&now<START)r.style.display='none';});
@@ -3648,6 +3652,9 @@ body:has(#pg-forum.active) #ksaForumPop{display:none;}
     else{var v=document.getElementById('ksaSemVideo');var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}
     if(window.self!==window.top)el.classList.add('in-frame');
     el.style.display='flex';
+    /* 첫 화면은 열릴 때 스스로 112px쯤 내려가 있으므로 기준을 160px로 둔다 */
+    var onScroll=function(){var h=window.scrollY>160;if(h===el.classList.contains('scrolled'))return;el.classList.toggle('scrolled',h);ksaSemShorts(h?'pauseVideo':'playVideo');};
+    window.addEventListener('scroll',onScroll,{passive:true});onScroll();
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.querySelector('.ksa-vmodal.on')){ksaCloseSemPop();ksaCloseForumPop();}});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
