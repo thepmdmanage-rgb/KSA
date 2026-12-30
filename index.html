@@ -1105,6 +1105,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
       <div class="ni">
         <button class="nl" aria-haspopup="true">소식·알림 <span class="arr">▾</span></button>
         <div class="dd">
+          <button onclick="go('pg-news-local')">우리동네지원소식</button>
           <button onclick="go('pg-news-notice')">공지사항</button>
           <button onclick="go('pg-news-press')">뉴스·보도</button>
           <button onclick="go('pg-news-faq')">자주 묻는 질문</button>
@@ -1173,6 +1174,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
   <div class="mob-section">
     <button class="mob-section-title" onclick="toggleMob(this)">소식·알림 <span class="arr">▾</span></button>
     <div class="mob-sub">
+      <button onclick="go('pg-news-local');closeDrawer()">우리동네지원소식</button>
       <button onclick="go('pg-news-notice');closeDrawer()">공지사항</button>
       <button onclick="go('pg-news-press');closeDrawer()">뉴스·보도</button>
       <button onclick="window.open('https://ksaofficial.imweb.me/info','_blank','noopener');closeDrawer()">스몰 리빙 인사이트 ↗</button>
@@ -1249,6 +1251,57 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
   </nav>
 </section>
 </div>
+
+<!-- 우리동네지원소식: 첫 화면 칸. 소식은 저절로 바뀐다 -->
+<style>
+.local-sec{background:var(--white);padding:72px 0}
+.local-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.local-hd p{color:var(--muted);font-size:16px;margin-top:4px}
+.local-who{display:flex;gap:8px;flex-wrap:wrap}
+.local-who button{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border:1px solid var(--border);border-radius:99px;background:#fff;color:var(--navy);cursor:pointer}
+.local-who button:hover{background:var(--teal-pale);border-color:var(--teal)}
+.local-g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lc{display:flex;flex-direction:column;border:1px solid var(--border-light);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--navy);background:#fff}
+.lc:hover{border-color:var(--teal)}
+.lc-i{display:block;aspect-ratio:16/10;background-size:cover;background-position:center top}
+.lc-b{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
+.lc-a{font-size:14px;font-weight:700;color:var(--teal)}
+.lc b{font-size:18px;line-height:1.45;word-break:keep-all}
+.lc-z{margin-top:auto;font-size:15px;color:#a3341f;font-weight:700}
+.local-more{margin-top:26px;text-align:center}
+.local-more button{font:inherit;font-weight:700;font-size:16px;min-height:50px;padding:10px 28px;border:0;border-radius:6px;background:var(--navy);color:#fff;cursor:pointer}
+.local-src{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:860px){.local-sec{padding:48px 0}.local-g{grid-template-columns:1fr}.lc{flex-direction:row}.lc-i{flex:0 0 34%;aspect-ratio:auto}.lc-b{padding:14px 16px}.lc b{font-size:16px}}
+.local-g[hidden]{display:none}
+</style>
+<section class="local-sec">
+  <div class="w">
+    <div class="local-hd">
+      <div><div class="sl">우리동네지원소식</div><h2 class="st">우리 동네에서 신청할 수 있는 지원</h2><p>전국 공공기관과 복지기관의 소식<span id="lcN"></span>을 지역별로 모았습니다.</p></div>
+      <div class="local-who" role="group" aria-label="대상별로 보기"><button onclick="ksaLocal('1인가구')">1인가구</button><button onclick="ksaLocal('청년')">청년</button><button onclick="ksaLocal('중장년')">중장년</button><button onclick="ksaLocal('노년')">노년</button></div>
+    </div>
+    <div class="local-g" id="lcG" hidden></div>
+    <div class="local-more"><button onclick="go('pg-news-local')">지도에서 우리 동네 소식 보기 →</button></div>
+    <p class="local-src">신청하기 전에 원문에서 대상과 접수 기간을 확인하세요. 그림은 인공지능으로 만든 예시 장면입니다.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+var U='https://infoksaofficial-office.github.io/ksa-news/',PIC={'1인가구':'meet1','청년':'youth1','노년':'senior'};
+function el(n,c,x){var e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+fetch(U+encodeURIComponent('소식.json')).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ var t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),used={},g=document.getElementById('lcG');
+ var I=d.items.filter(function(x){return /^https?:/.test(x.url)&&!(x.z&&x.z<t)});
+ document.getElementById('lcN').textContent=' '+I.length+'건';
+ // 접수 중이고 마감까지 3일 넘게 남은 것 가운데, 대상마다 마감이 가장 가까운 소식 하나씩
+ var C=I.filter(function(x){return x.z&&!x.notice&&!(x.a&&x.a>t)&&(Date.parse(x.z)-Date.parse(t))/864e5>=3&&(x.kind==='지원'||x.kind==='행사·강좌'||x.kind==='주거')}).sort(function(a,b){return a.z.localeCompare(b.z)});
+ Object.keys(PIC).forEach(function(w){var x=C.filter(function(x){return x.to.indexOf(w)>=0&&!used[x.id]&&!used[x.area.split(' ')[0]]}).sort(function(a,b){return(a.to.length>1)-(b.to.length>1)})[0];if(!x)return;used[x.id]=used[x.area.split(' ')[0]]=1;
+  var a=el('a','lc');a.href=x.url;a.target='_blank';a.rel='noopener';var i=el('span','lc-i');i.style.backgroundImage='url('+U+'img/'+PIC[w]+'.jpg)';var b=el('span','lc-b');
+  b.appendChild(el('span','lc-a',x.area+' · '+x.to.join('·')));b.appendChild(el('b','',x.title));b.appendChild(el('span','lc-z',+x.z.slice(5,7)+'월 '+ +x.z.slice(8)+'일까지 접수'));a.appendChild(i);a.appendChild(b);g.appendChild(a)});
+ g.hidden=!g.children.length}).catch(function(){});
+})();
+</script>
 
 <!-- 협회 소개 -->
 <section class="about-sec">
@@ -1570,6 +1623,27 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
 </main>
 </div><!-- /pg-about-board -->
 
+
+<!-- 우리동네지원소식: 새 화면 -->
+<div class="page" id="pg-news-local" style="overflow-anchor:none">
+<div class="page-banner">
+  <div class="w">
+    <nav class="breadcrumb"><button onclick="go('pg-home')">홈</button><span>›</span><span>소식·알림</span><span>›</span><span style="color:rgba(255,255,255,.85);">우리동네지원소식</span></nav>
+    <h1>우리동네지원소식</h1>
+    <p class="pg-desc">1인가구와 청년, 중장년, 노년이 신청할 수 있는 지원을 지역별로 찾아보세요.</p>
+    <div class="gold-line"></div>
+  </div>
+</div>
+<main>
+<section style="background:var(--white);padding:44px 0 56px">
+<iframe id="ksa-news" src="https://infoksaofficial-office.github.io/ksa-news/" loading="lazy" title="우리동네지원소식" style="display:block;width:100%;height:1600px;border:0"></iframe>
+</section>
+</main>
+</div>
+<script>
+addEventListener('message',function(e){var f=document.getElementById('ksa-news');if(f&&e.source===f.contentWindow&&e.data&&e.data.ksaNews>0&&e.data.ksaNews<60000){f.style.height=(e.data.ksaNews+20)+'px';if(window.ksaWait){f.contentWindow.postMessage({ksaWho:ksaWait},'*');ksaWait=''}}});
+function ksaLocal(w){go('pg-news-local');var f=document.getElementById('ksa-news');window.ksaWait=f.style.height==='1600px'?w:'';f.contentWindow.postMessage({ksaWho:w},'*')}
+</script>
 
 <!-- ██ 공지사항 ██ -->
 <div class="page" id="pg-news-notice">
@@ -3226,7 +3300,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
 const ALL_PAGES = [
   'pg-home','pg-about-greeting','pg-about-vision','pg-about-history',
   'pg-about-board',
-  'pg-news-notice','pg-news-press','pg-news-faq','pg-news-video',
+  'pg-news-local','pg-news-notice','pg-news-press','pg-news-faq','pg-news-video',
   'pg-member-join','pg-member-support',
   'pg-programs-research','pg-programs-local',
   'pg-seminar-schedule','pg-forum','pg-research-library',
@@ -3265,7 +3339,8 @@ function go(pageId) {
   }, 30);
 
   // scroll to top
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // 우리동네지원소식은 끼운 화면의 높이가 바뀌면서 부드러운 이동이 중간에 끊기므로 바로 맨 위로 옮긴다
+  window.scrollTo({ top: 0, behavior: pageId === 'pg-news-local' ? 'instant' : 'smooth' });
 
   // close mobile drawer if open
   closeDrawer();
