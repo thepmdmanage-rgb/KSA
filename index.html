@@ -1096,6 +1096,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
       <div class="ni">
         <button class="nl" aria-haspopup="true">정책·연구 <span class="arr">▾</span></button>
         <div class="dd">
+          <button onclick="ksaBrief()">정책브리핑</button>
           <button onclick="go('pg-research-library')">자료실</button>
           <button onclick="window.open('https://thepmdmanage-rgb.github.io/ksa-datahub/','_blank','noopener')" aria-label="1인가구 데이터 허브 새 창에서 열기">1인가구 데이터 허브 ↗</button>
         </div>
@@ -1167,6 +1168,7 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
   <div class="mob-section">
     <button class="mob-section-title" onclick="toggleMob(this)">정책·연구 <span class="arr">▾</span></button>
     <div class="mob-sub">
+      <button onclick="ksaBrief();closeDrawer()">정책브리핑</button>
       <button onclick="go('pg-research-library');closeDrawer()">자료실</button>
       <button onclick="window.open('https://thepmdmanage-rgb.github.io/ksa-datahub/','_blank','noopener');closeDrawer()">1인가구 데이터 허브 ↗</button>
     </div>
@@ -1239,13 +1241,13 @@ html.ksa-season footer::before{content:"";position:absolute;left:0;right:0;top:-
       </div>
     </div>
   </div>
-  <nav class="hquick" aria-label="1인가구 생활 서비스 바로가기">
+  <nav class="hquick" aria-label="주요 서비스 바로가기">
     <div class="w hquick-in">
-      <div class="hq-label">생활 서비스 바로가기</div>
+      <div class="hq-label">주요 서비스 바로가기</div>
       <button onclick="window.open('https://ksaofficial.imweb.me/info','_blank','noopener')" class="hq"><span class="hq-t">스몰 리빙 인사이트 ↗</span><span class="hq-d">1인가구 생활정보</span></button>
       <button onclick="window.open('https://thepmdmanage-rgb.github.io/ksa-datahub/','_blank','noopener')" class="hq"><span class="hq-t">1인가구 데이터 허브 ↗</span><span class="hq-d">통계·정책 데이터 모음</span></button>
       <button onclick="window.open('https://thepmdmanage-rgb.github.io/jeonse-one/','_blank','noopener')" class="hq"><span class="hq-t">전세ONE ↗</span><span class="hq-d">전세 계약 위험 점검</span></button>
-      <button onclick="window.open('https://1in.seoul.go.kr','_blank','noopener')" class="hq"><span class="hq-t">자치구 지원센터 ↗</span><span class="hq-d">서울시 1인가구 포털</span></button>
+      <button onclick="ksaBrief()" class="hq"><span class="hq-t">정책브리핑 →</span><span class="hq-d">매월 1인가구 정책 정리</span></button>
       <button onclick="go('pg-news-video')" class="hq"><span class="hq-t">미디어 아카이브 →</span><span class="hq-d">세미나·포럼·쇼츠 모음</span></button>
     </div>
   </nav>
@@ -2266,7 +2268,7 @@ function ksaLocal(w){go('pg-news-local');var f=document.getElementById('ksa-news
     <div class="op-more reveal reveal-d2"><button type="button" class="btn-teal-sm" onclick="go('pg-news-press')">정책 의견서 전문 보기 →</button><span>의견서 원문은 뉴스·보도 &gt; 정책 의견서에 그대로 실려 있습니다.</span></div>
   </div>
 </section>
-<section style="background:var(--cream);">
+<section id="policy-briefs" style="background:var(--cream);">
   <div class="w">
     <div class="sl reveal">PUBLICATIONS</div>
     <h2 class="st reveal reveal-d1">주요 연구·발간 자료</h2>
@@ -3355,6 +3357,13 @@ function go(pageId) {
 
   // update hash
   history.pushState({ page: pageId }, '', '#' + pageId);
+}
+
+// 정책브리핑이 시작되는 자리로 바로 이동(첫 화면 바로가기·메뉴)
+function ksaBrief() {
+  go('pg-programs-research');
+  const t = document.getElementById('policy-briefs');
+  window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 60, behavior: 'instant' });
 }
 
 // ── Hash-based initial routing ──
